@@ -1,0 +1,1002 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Trousers — Product Studio</title>
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: #f4f5f7;
+      color: #111827;
+      display: flex;
+      justify-content: center;
+      padding: 24px 12px;
+      line-height: 1.4;
+    }
+
+    .app-shell {
+      width: 100%;
+      max-width: 430px;
+      background: #ffffff;
+      border: 1px solid #e5e7eb;
+      border-radius: 16px;
+      padding: 18px 16px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+    }
+
+    /* Header Hierarchy */
+    .top-tagline {
+      font-size: 11px;
+      font-weight: 500;
+      color: #4b5563;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      margin-bottom: 10px;
+    }
+
+    .main-title {
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: #111827;
+      line-height: 1.15;
+    }
+
+    .sub-title {
+      font-size: 13px;
+      font-weight: 500;
+      color: #6b7280;
+      margin-top: 2px;
+      margin-bottom: 18px;
+    }
+
+    /* Products Section Header */
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 2px;
+    }
+
+    .section-title-group {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .section-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: #111827;
+    }
+
+    .count-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background-color: #f3f4f6;
+      color: #374151;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 1px 7px;
+      border-radius: 999px;
+      border: 1px solid #e5e7eb;
+    }
+
+    .pagination-controls {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .page-btn {
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      border: 1px solid #e5e7eb;
+      background: #ffffff;
+      color: #374151;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color 0.12s ease, border-color 0.12s ease;
+    }
+
+    .page-btn:hover:not(:disabled) {
+      background-color: #f3f4f6;
+      border-color: #d1d5db;
+    }
+
+    .page-btn:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+
+    .section-subtext {
+      font-size: 12px;
+      color: #6b7280;
+      margin-bottom: 12px;
+    }
+
+    /* 2x2 Product Grid */
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .product-card {
+      background: #ffffff;
+      border: 1.5px solid #e5e7eb;
+      border-radius: 12px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+      cursor: pointer;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .product-card:hover {
+      border-color: #cbd5e1;
+    }
+
+    .product-card.selected {
+      border-color: #111827;
+      box-shadow: 0 2px 8px rgba(17, 24, 39, 0.08);
+    }
+
+    .card-body {
+      padding: 11px 10px 8px 10px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .card-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: #111827;
+      line-height: 1.25;
+      margin-bottom: 3px;
+    }
+
+    .card-summary {
+      font-size: 11px;
+      color: #4b5563;
+      line-height: 1.3;
+      margin-bottom: 6px;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    /* Dedicated Left-Aligned Media/Links Bar with Minimal Top & Bottom Hairline Borders */
+    .card-links-bar {
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 6px;
+      padding: 4px 0;
+      margin-bottom: 6px;
+      border-top: 1px solid #f1f5f9;
+      border-bottom: 1px solid #f1f5f9;
+      min-height: 26px;
+    }
+
+    .media-icon-wrap {
+      position: relative;
+      display: inline-flex;
+    }
+
+    .media-icon-btn {
+      width: 20px;
+      height: 20px;
+      border-radius: 5px;
+      border: 1px solid #dbeafe;
+      background-color: #eff6ff;
+      color: #2563eb;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background-color 0.12s ease, border-color 0.12s ease, transform 0.1s ease;
+    }
+
+    .media-icon-btn:hover {
+      background-color: #dbeafe;
+      border-color: #93c5fd;
+      transform: scale(1.06);
+    }
+
+    .card-status-lines {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      margin-top: auto;
+    }
+
+    .status-line {
+      font-size: 11px;
+      color: #111827;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .status-line strong {
+      font-weight: 600;
+    }
+
+    /* Full-Bleed Soft Blue Bottom Category Icon Bar */
+    .icon-bar {
+      background-color: #eff6ff;
+      border-top: 1px solid #dbeafe;
+      padding: 7px 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .cat-btn-wrap {
+      position: relative;
+      display: inline-flex;
+    }
+
+    .cat-btn {
+      width: 26px;
+      height: 26px;
+      border-radius: 999px;
+      border: 1.5px solid transparent;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      opacity: 1;
+      transition: transform 0.1s ease, box-shadow 0.12s ease;
+    }
+
+    .cat-btn:hover {
+      transform: scale(1.07);
+    }
+
+    .cat-btn.blue {
+      background-color: #dbeafe;
+      color: #1d4ed8;
+    }
+    .cat-btn.orange {
+      background-color: #ffedd5;
+      color: #c2410c;
+    }
+    .cat-btn.purple {
+      background-color: #f3e8ff;
+      color: #7e22ce;
+    }
+    .cat-btn.emerald {
+      background-color: #d1fae5;
+      color: #047857;
+    }
+
+    .cat-btn.active.blue {
+      border-color: #1d4ed8;
+      box-shadow: 0 0 0 2px rgba(29, 78, 216, 0.22);
+    }
+    .cat-btn.active.orange {
+      border-color: #c2410c;
+      box-shadow: 0 0 0 2px rgba(194, 65, 12, 0.22);
+    }
+    .cat-btn.active.purple {
+      border-color: #7e22ce;
+      box-shadow: 0 0 0 2px rgba(126, 34, 206, 0.22);
+    }
+    .cat-btn.active.emerald {
+      border-color: #047857;
+      box-shadow: 0 0 0 2px rgba(4, 120, 87, 0.22);
+    }
+
+    /* Instant CSS Tooltip on Icon Hover */
+    .icon-tooltip {
+      position: absolute;
+      bottom: calc(100% + 5px);
+      left: 50%;
+      transform: translateX(-50%);
+      background: #ffffff;
+      color: #111827;
+      border: 1px solid #d1d5db;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+      font-size: 10px;
+      font-weight: 600;
+      padding: 3px 7px;
+      border-radius: 6px;
+      white-space: nowrap;
+      pointer-events: none;
+      opacity: 0;
+      visibility: hidden;
+      z-index: 30;
+    }
+
+    .cat-btn-wrap:hover .icon-tooltip,
+    .media-icon-wrap:hover .icon-tooltip {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    /* Bottom Product Status Panel */
+    .status-panel {
+      background: #f9fafb;
+      border: 1px solid #e5e7eb;
+      border-radius: 12px;
+      padding: 13px 14px;
+    }
+
+    .status-panel-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid #e5e7eb;
+    }
+
+    .status-panel-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: #111827;
+    }
+
+    .active-cat-wrapper {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .active-cat-badge {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      cursor: help;
+      user-select: none;
+    }
+
+    .active-cat-badge.blue {
+      background-color: #dbeafe;
+      color: #1e40af;
+    }
+    .active-cat-badge.orange {
+      background-color: #ffedd5;
+      color: #9a3412;
+    }
+    .active-cat-badge.purple {
+      background-color: #f3e8ff;
+      color: #6b21a8;
+    }
+    .active-cat-badge.emerald {
+      background-color: #d1fae5;
+      color: #065f46;
+    }
+
+    /* Bordered Hover Hint Popover above & slightly to the left of the section title */
+    .tactics-popover {
+      position: absolute;
+      bottom: calc(100% + 8px);
+      right: 12px;
+      width: 270px;
+      background: #ffffff;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 10px 12px;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.1);
+      pointer-events: none;
+      opacity: 0;
+      visibility: hidden;
+      z-index: 40;
+    }
+
+    .active-cat-wrapper:hover .tactics-popover {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .tactics-list {
+      list-style: disc;
+      padding-left: 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .tactics-list li {
+      font-size: 11px;
+      color: #1f2937;
+      line-height: 1.35;
+    }
+
+    /* Checklist Pillars */
+    .pillars-container {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .pillar-group {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .pillar-heading {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: #4b5563;
+    }
+
+    .todo-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      background: #ffffff;
+      border: 1px solid #e5e7eb;
+      border-radius: 8px;
+      padding: 7px 9px;
+      cursor: pointer;
+      transition: background-color 0.1s ease;
+    }
+
+    .todo-item:hover {
+      background-color: #f3f4f6;
+    }
+
+    .todo-item input[type="checkbox"] {
+      margin-top: 2px;
+      accent-color: #111827;
+      cursor: pointer;
+      width: 14px;
+      height: 14px;
+      flex-shrink: 0;
+    }
+
+    .todo-text {
+      font-size: 12px;
+      color: #111827;
+      line-height: 1.35;
+    }
+
+    .todo-item.completed .todo-text {
+      text-decoration: line-through;
+      color: #9ca3af;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <div class="top-tagline">Trousers — An agentification harness tool for multiple products</div>
+    <h1 class="main-title">I wonder if...</h1>
+    <div class="sub-title">product studio</div>
+
+    <div class="section-header">
+      <div class="section-title-group">
+        <span class="section-title">Products</span>
+        <span class="count-pill" id="product-count">8</span>
+      </div>
+      <div class="pagination-controls">
+        <button class="page-btn" id="prev-page" aria-label="Previous page" title="Previous">↑</button>
+        <button class="page-btn" id="next-page" aria-label="Next page" title="Next">↓</button>
+      </div>
+    </div>
+    <div class="section-subtext">Pick a product to see its build plan.</div>
+
+    <div class="product-grid" id="product-grid"></div>
+
+    <div class="status-panel">
+      <div class="status-panel-header">
+        <span class="status-panel-title">Product status</span>
+        <div class="active-cat-wrapper">
+          <span class="active-cat-badge blue" id="active-cat-badge">Customer Discovery</span>
+          <div class="tactics-popover" id="tactics-popover">
+            <ul class="tactics-list" id="tactics-list"></ul>
+          </div>
+        </div>
+      </div>
+      <div class="pillars-container" id="pillars-container"></div>
+    </div>
+  </div>
+
+  <script>
+    const PLAY_ICON = `<svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="6 4 20 12 6 20 6 4"/></svg>`;
+    const LINK_ICON = `<svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>`;
+
+    const CATEGORIES = {
+      discovery: {
+        id: "discovery",
+        label: "Customer Discovery",
+        color: "blue",
+        icon: `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>`,
+        tactics: [
+          "Run 15-minute problem interviews focused on past workflow pain rather than pitching.",
+          "Log verbatim user quotes and support friction points to spot recurring patterns.",
+          "Test willingness-to-pay with pre-orders, paid pilots, or binding letters of intent.",
+          "Observe users solving the task today to uncover hidden workarounds."
+        ],
+        pillars: [
+          "User Interviews & Feedback",
+          "Willingness-to-Pay Experiments"
+        ]
+      },
+      market: {
+        id: "market",
+        label: "Market Research",
+        color: "orange",
+        icon: `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>`,
+        tactics: [
+          "Calculate bottom-up TAM using realistic buyer counts and annual contract values.",
+          "Audit top 5 direct and adjacent competitors for pricing gaps and weak reviews.",
+          "Identify 2 repeatable acquisition channels where target buyers already congregate.",
+          "Benchmark customer acquisition cost against expected payback windows."
+        ],
+        pillars: [
+          "TAM & Competitors",
+          "Go-to-Market Channels"
+        ]
+      },
+      definition: {
+        id: "definition",
+        label: "Product Definition",
+        color: "purple",
+        icon: `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>`,
+        tactics: [
+          "Write a single-sentence value proposition tying a specific persona to a measurable outcome.",
+          "Cut v1 scope ruthlessly down to the one core loop that delivers immediate value.",
+          "Define 1 North Star activation metric and 2 supporting retention guardrails.",
+          "Draft clear pricing tiers anchored to value metrics rather than arbitrary feature gates."
+        ],
+        pillars: [
+          "Core Value Prop & MVP Scope",
+          "Success Metrics & Pricing"
+        ]
+      },
+      deployment: {
+        id: "deployment",
+        label: "Deployment & Feedback",
+        color: "emerald",
+        icon: `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"/><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/></svg>`,
+        tactics: [
+          "Ship a lightweight staging or waitlist build behind a fast CI/CD release pipeline.",
+          "Run 5 moderated live smoke tests watching first-time users complete the core flow.",
+          "Instrument session telemetry and drop-off events across every onboarding step.",
+          "Embed an instant 1-click feedback trigger inside the product to capture reactions."
+        ],
+        pillars: [
+          "Deployment",
+          "Feedback & Smoke Tests"
+        ]
+      }
+    };
+
+    const PRODUCTS = [
+      {
+        id: "trousers",
+        title: "Trousers",
+        summary: "Multi-product agentification harness & studio tracker",
+        videoUrl: null,
+        projectUrl: null,
+        now: "Portfolio card UI",
+        next: "Wire track canvas",
+        todos: {
+          discovery: [
+            ["Interview 6 solo founders juggling 3+ parallel prototypes", "Review qualitative notes on context-switching bottlenecks"],
+            ["Test $29/mo studio seat pre-order page with indie builders", "Validate willingness to pay for automated agent handoffs"]
+          ],
+          market: [
+            ["Map Notion, Linear, and Trello portfolio templates", "Estimate bottom-up TAM across active micro-SaaS studios"],
+            ["Test launch posts in founder Slack and X communities", "Evaluate organic SEO around multi-product tracking"]
+          ],
+          definition: [
+            ["Lock 4-stage lifecycle model across all studio cards", "Cut non-essential Gantt views from v1 release"],
+            ["Track weekly stage transitions per active product", "Finalize freemium limit at 4 tracked products"]
+          ],
+          deployment: [
+            ["Ship standalone zero-dependency HTML studio bundle", "Verify local state persistence across browser reloads"],
+            ["Run 5 live walkthroughs with product studio operators", "Capture inline UX friction notes on card navigation"]
+          ]
+        }
+      },
+      {
+        id: "voice-browser",
+        title: "Voice browser agent",
+        summary: "Hands-free web navigation and form filling by voice",
+        videoUrl: null,
+        projectUrl: null,
+        now: "Core voice loop",
+        next: "5 user smoke tests",
+        todos: {
+          discovery: [
+            ["Interview 8 power users with RSI or high-volume tab workflows", "Collect top 10 repetitive browser forms to automate first"],
+            ["Test $19/mo early-access deposit with accessibility advocates", "Gauge enterprise interest for hands-free ops teams"]
+          ],
+          market: [
+            ["Benchmark Whisper + DOM-vision latency vs existing extensions", "Size addressable market of voice-first desktop productivity"],
+            ["Partner with accessibility newsletters and Chrome Store showcases", "Test short-form screen-share demos on X and YouTube"]
+          ],
+          definition: [
+            ["Define sub-800ms command-to-click core value promise", "Restrict v1 to navigation, clicking, and form dictation"],
+            ["Measure task completion rate without keyboard fallback", "Set usage-based voice minute tiers for Pro plan"]
+          ],
+          deployment: [
+            ["Package Manifest V3 Chrome extension test build", "Configure low-latency WebSocket audio relay"],
+            ["Run 5 moderated smoke tests on real booking & CRM forms", "Log misrecognized DOM element targets for prompt tuning"]
+          ]
+        }
+      },
+      {
+        id: "recruitment-rematch",
+        title: "Recruitment rematching",
+        summary: "Re-engages silver-medalist candidates for new roles",
+        videoUrl: null,
+        projectUrl: null,
+        now: "Recruiter interviews",
+        next: "Bottom-up TAM check",
+        todos: {
+          discovery: [
+            ["Conduct 10 discovery calls with in-house tech recruiters", "Audit how past finalists are currently buried in ATS exports"],
+            ["Pitch $250/mo pilot to 4 boutique staffing agencies", "Validate ROI per rediscovered hire vs outbound sourcing"]
+          ],
+          market: [
+            ["Calculate bottom-up TAM across mid-market Greenhouse/Lever teams", "Analyze Fetcher, Gem, and HireEZ rediscovery features"],
+            ["Test cold outbound sequences to Heads of Talent", "Explore ATS marketplace listing requirements"]
+          ],
+          definition: [
+            ["Craft 1-click past-candidate ranking & outreach value hook", "Limit v1 MVP to CSV ATS upload + warm email drafts"],
+            ["Track candidate reply rate and recruiter hours saved", "Define per-active-role pricing vs flat monthly subscription"]
+          ],
+          deployment: [
+            ["Deploy sandbox ATS parser with anonymized candidate data", "Set up GDPR-compliant data retention auto-purge"],
+            ["Run smoke test with 3 recruiters matching live open roles", "Collect feedback on AI outreach tone and accuracy"]
+          ]
+        }
+      },
+      {
+        id: "linkedin-contacts",
+        title: "LinkedIn contacts: keeping in touch",
+        summary: "Nudges timely warm follow-ups with key network ties",
+        videoUrl: null,
+        projectUrl: null,
+        now: "ICP & pain validation",
+        next: "1-page waitlist test",
+        todos: {
+          discovery: [
+            ["Interview 8 consultants and fractional execs on network decay", "Identify triggers that make a check-in feel natural, not spammy"],
+            ["Test $15/mo lifetime founder deal on waitlist thank-you page", "Measure conversion from pain survey to paid reservation"]
+          ],
+          market: [
+            ["Compare Dex, Clay, and Monica CRM relationship features", "Estimate serviceable market of solo B2B advisors"],
+            ["Publish LinkedIn carousel on warm-network deal flow", "Test targeted outreach to fractional CFOs and CMOs"]
+          ],
+          definition: [
+            ["Define 3-nudge-per-week calm cadence as core differentiator", "Exclude full email sync from v1 to keep setup under 2 minutes"],
+            ["Measure weekly check-in messages sent per active user", "Set simple $15/mo single-tier pricing"]
+          ],
+          deployment: [
+            ["Launch 1-page waitlist and CSV connections importer", "Configure daily digest reminder delivery"],
+            ["Run 5-user smoke test with real LinkedIn export files", "Gather feedback on suggested conversation starters"]
+          ]
+        }
+      },
+      {
+        id: "checkout-progress",
+        title: "Custom checkout progress for clothing",
+        summary: "Dynamic fit & reward milestones inside apparel carts",
+        videoUrl: "https://www.loom.com/share/63b00630734143e896a6a233024cb538",
+        projectUrl: "https://ianmoss.com/made/outfitbuilder/stick_and_co.html",
+        now: "Shopify competitor audit",
+        next: "Merchant WTP calls",
+        todos: {
+          discovery: [
+            ["Interview 7 DTC apparel founders on cart abandonment & returns", "Verify if fit-confidence prompts lift multi-item AOV"],
+            ["Run 5 merchant willingness-to-pay calls at $49/mo", "Test revenue-share vs flat SaaS fee preference"]
+          ],
+          market: [
+            ["Audit top 10 Shopify cart-drawer upsell apps and reviews", "Calculate TAM across Shopify Plus fashion & streetwear stores"],
+            ["Build teardown videos of high-converting apparel carts", "Reach out to Shopify theme agencies for referral partnerships"]
+          ],
+          definition: [
+            ["Combine free-shipping bar with size-match & bundle milestones", "Keep v1 focused exclusively on Shopify Dawn-compatible themes"],
+            ["Track cart-to-checkout conversion lift and AOV delta", "Structure tiered pricing by monthly store order volume"]
+          ],
+          deployment: [
+            ["Deploy Shopify Theme App Extension to dev store", "Verify zero layout shift on mobile slide-out carts"],
+            ["Run smoke test across 3 live apparel catalog variants", "Collect merchant feedback on milestone rule configuration"]
+          ]
+        }
+      },
+      {
+        id: "tech-radar",
+        title: "Tech Radar",
+        summary: "Tracks emerging stack shifts tailored to your repos",
+        videoUrl: null,
+        projectUrl: null,
+        now: "Define v1 MVP scope",
+        next: "Loom demo drop",
+        todos: {
+          discovery: [
+            ["Interview 6 staff engineers and CTOs on dependency fatigue", "Learn how teams currently evaluate new libraries and frameworks"],
+            ["Test $39/mo team digest pre-order with engineering leads", "Validate demand for repo-aware deprecation alerts"]
+          ],
+          market: [
+            ["Compare Thoughtworks Radar, Snyk, and GitHub Explore feeds", "Size market of 10–100 engineer product organizations"],
+            ["Share interactive sample radar in Hacker News & Dev.to", "Test GitHub App marketplace discovery keywords"]
+          ],
+          definition: [
+            ["Promise personalized monthly radar generated from package.json", "Cut multi-repo org graphs from v1 to ship faster"],
+            ["Measure digest open rate and saved architectural decisions", "Define free single-repo tier vs paid org tier"]
+          ],
+          deployment: [
+            ["Ship read-only GitHub manifest scanner and radar renderer", "Record and publish 90-second Loom walkthrough demo"],
+            ["Run smoke tests on 5 open-source TypeScript & Python repos", "Collect engineer feedback on signal-to-noise ratio"]
+          ]
+        }
+      },
+      {
+        id: "meet-again",
+        title: "Meet Again",
+        summary: "Turns one-off event intros into scheduled follow-ups",
+        videoUrl: null,
+        projectUrl: null,
+        now: "1-sentence value hook",
+        next: "Founder community test",
+        todos: {
+          discovery: [
+            ["Interview 8 frequent conference and meetup attendees", "Map where post-event contacts drop off within 48 hours"],
+            ["Test paid event-host pass with 3 local meetup organizers", "Check attendee willingness to share 1-tap availability"]
+          ],
+          market: [
+            ["Audit Luma, Partiful, and Blinq post-event follow-up flows", "Estimate TAM across startup accelerators and demo days"],
+            ["Partner with 2 founder communities for live event trials", "Test QR-code badge lock-screen onboarding"]
+          ],
+          definition: [
+            ["Nail 1-sentence hook: scan badge, auto-book 15m coffee chat", "Strip contact CRM features out of v1 MVP"],
+            ["Track percentage of scanned intros resulting in booked calls", "Set free attendee use with paid organizer analytics"]
+          ],
+          deployment: [
+            ["Deploy mobile-first QR intro & calendar link matcher", "Verify instant SMS/email intro recap delivery"],
+            ["Run live smoke test at a 30-person founder mixer", "Capture attendee feedback on booking friction"]
+          ]
+        }
+      },
+      {
+        id: "awesome-feedback",
+        title: "Awesome feedback",
+        summary: "Distills raw user reactions into build-ready signals",
+        videoUrl: null,
+        projectUrl: null,
+        now: "Channel mapping",
+        next: "Clickable sandbox",
+        todos: {
+          discovery: [
+            ["Interview 7 product managers drowning in scattered feedback", "Identify top 3 sources: Intercom, Discord, and call transcripts"],
+            ["Validate $49/mo early-adopter plan with 5 SaaS founders", "Test whether auto-grouped spec briefs save weekly triage hours"]
+          ],
+          market: [
+            ["Analyze Canny, Productboard, and Dovetail pricing & complaints", "Calculate bottom-up TAM across B2B seed-to-Series-A teams"],
+            ["Publish open benchmark of AI feedback clustering quality", "Test product-led viral share links on public insight boards"]
+          ],
+          definition: [
+            ["Focus value prop on turning messy threads into ranked specs", "Limit v1 inputs to paste/CSV and Slack webhook"],
+            ["Measure weekly clusters promoted to active roadmap tickets", "Define seat-free pricing based on monthly feedback volume"]
+          ],
+          deployment: [
+            ["Build clickable sandbox pre-loaded with realistic SaaS feedback", "Deploy cluster deduplication and citation linking pipeline"],
+            ["Run 5 smoke tests with PMs uploading real support exports", "Collect feedback on cluster accuracy and export format"]
+          ]
+        }
+      }
+    ];
+
+    let currentPage = 0;
+    const pageSize = 4;
+    let selectedProductId = PRODUCTS[0].id;
+    let selectedCategoryId = "discovery";
+    const checkedState = {};
+
+    const gridEl = document.getElementById("product-grid");
+    const prevBtn = document.getElementById("prev-page");
+    const nextBtn = document.getElementById("next-page");
+    const badgeEl = document.getElementById("active-cat-badge");
+    const tacticsListEl = document.getElementById("tactics-list");
+    const pillarsContainerEl = document.getElementById("pillars-container");
+
+    function renderGrid() {
+      const start = currentPage * pageSize;
+      const visibleProducts = PRODUCTS.slice(start, start + pageSize);
+
+      prevBtn.disabled = currentPage === 0;
+      nextBtn.disabled = start + pageSize >= PRODUCTS.length;
+
+      gridEl.innerHTML = visibleProducts.map(product => {
+        const isCardSelected = product.id === selectedProductId;
+
+        const buttonsHtml = Object.values(CATEGORIES).map(cat => {
+          const isCatActive = isCardSelected && cat.id === selectedCategoryId;
+          return `
+            <div class="cat-btn-wrap">
+              <button
+                type="button"
+                class="cat-btn ${cat.color} ${isCatActive ? "active" : ""}"
+                data-product-id="${product.id}"
+                data-cat-id="${cat.id}"
+                aria-label="${cat.label}"
+              >
+                ${cat.icon}
+              </button>
+              <span class="icon-tooltip">${cat.label}</span>
+            </div>
+          `;
+        }).join("");
+
+        let mediaIconsHtml = "";
+        if (product.videoUrl) {
+          mediaIconsHtml += `
+            <div class="media-icon-wrap">
+              <a
+                class="media-icon-btn"
+                href="${product.videoUrl}"
+                target="_blank"
+                rel="noopener noreferrer"
+                data-external-url="${product.videoUrl}"
+                aria-label="Watch video"
+              >
+                ${PLAY_ICON}
+              </a>
+              <span class="icon-tooltip">Watch video</span>
+            </div>
+          `;
+        }
+        if (product.projectUrl) {
+          mediaIconsHtml += `
+            <div class="media-icon-wrap">
+              <a
+                class="media-icon-btn"
+                href="${product.projectUrl}"
+                target="_blank"
+                rel="noopener noreferrer"
+                data-external-url="${product.projectUrl}"
+                aria-label="Open project link"
+              >
+                ${LINK_ICON}
+              </a>
+              <span class="icon-tooltip">Project link</span>
+            </div>
+          `;
+        }
+
+        const linksBarHtml = mediaIconsHtml
+          ? `<div class="card-links-bar">${mediaIconsHtml}</div>`
+          : "";
+
+        return `
+          <div class="product-card ${isCardSelected ? "selected" : ""}" data-card-id="${product.id}">
+            <div class="card-body">
+              <div class="card-title">${product.title}</div>
+              <div class="card-summary">${product.summary}</div>
+              ${linksBarHtml}
+              <div class="card-status-lines">
+                <div class="status-line"><strong>Now:</strong> ${product.now}</div>
+                <div class="status-line"><strong>Next:</strong> ${product.next}</div>
+              </div>
+            </div>
+            <div class="icon-bar">
+              ${buttonsHtml}
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderStatusPanel() {
+      const product = PRODUCTS.find(p => p.id === selectedProductId) || PRODUCTS[0];
+      const category = CATEGORIES[selectedCategoryId] || CATEGORIES.discovery;
+
+      badgeEl.textContent = category.label;
+      badgeEl.className = `active-cat-badge ${category.color}`;
+
+      tacticsListEl.innerHTML = category.tactics
+        .map(tactic => `<li>${tactic}</li>`)
+        .join("");
+
+      const productTodos = product.todos[category.id] || [[], []];
+      pillarsContainerEl.innerHTML = category.pillars.map((pillarName, pIdx) => {
+        const items = productTodos[pIdx] || [];
+        const itemsHtml = items.map((text, tIdx) => {
+          const key = `${product.id}__${category.id}__${pIdx}__${tIdx}`;
+          const isChecked = Boolean(checkedState[key]);
+          return `
+            <label class="todo-item ${isChecked ? "completed" : ""}">
+              <input type="checkbox" data-todo-key="${key}" ${isChecked ? "checked" : ""} />
+              <span class="todo-text">${text}</span>
+            </label>
+          `;
+        }).join("");
+
+        return `
+          <div class="pillar-group">
+            <div class="pillar-heading">${pillarName}</div>
+            ${itemsHtml}
+          </div>
+        `;
+      }).join("");
+    }
+
+    gridEl.addEventListener("click", (e) => {
+      const externalLink = e.target.closest(".media-icon-btn");
+      if (externalLink) {
+        e.preventDefault();
+        e.stopPropagation();
+        const url = externalLink.dataset.externalUrl || externalLink.href;
+        if (url) {
+          window.open(url, "_blank", "noopener,noreferrer");
+        }
+        return;
+      }
+
+      const catBtn = e.target.closest(".cat-btn");
+      if (catBtn) {
+        e.stopPropagation();
+        selectedProductId = catBtn.dataset.productId;
+        selectedCategoryId = catBtn.dataset.catId;
+        renderGrid();
+        renderStatusPanel();
+        return;
+      }
+
+      const card = e.target.closest(".product-card");
+      if (card) {
+        selectedProductId = card.dataset.cardId;
+        renderGrid();
+        renderStatusPanel();
+      }
+    });
+
+    pillarsContainerEl.addEventListener("change", (e) => {
+      if (e.target.matches('input[type="checkbox"]')) {
+        const key = e.target.dataset.todoKey;
+        checkedState[key] = e.target.checked;
+        renderStatusPanel();
+      }
+    });
+
+    prevBtn.addEventListener("click", () => {
+      if (currentPage > 0) {
+        currentPage--;
+        renderGrid();
+      }
+    });
+
+    nextBtn.addEventListener("click", () => {
+      if ((currentPage + 1) * pageSize < PRODUCTS.length) {
+        currentPage++;
+        renderGrid();
+      }
+    });
+
+    renderGrid();
+    renderStatusPanel();
+  </script>
+</body>
+</html>

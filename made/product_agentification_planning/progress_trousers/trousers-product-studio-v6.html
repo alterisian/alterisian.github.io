@@ -1,0 +1,2017 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Trousers — An agentification harness tool for multiple products</title>
+<style>
+  *, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background-color: #f3f4f6;
+    color: #111827;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    min-height: 100vh;
+    padding: 20px 12px;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .app-shell {
+    width: 100%;
+    max-width: 430px;
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 18px;
+    box-shadow: 0 10px 28px rgba(15, 23, 42, 0.06);
+    padding: 18px 16px 16px;
+    position: relative;
+  }
+
+  /* Top Header Hierarchy */
+  .top-tagline {
+    font-size: 11px;
+    font-weight: 500;
+    color: #6b7280;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    letter-spacing: -0.01em;
+    margin-bottom: 6px;
+  }
+
+  .main-heading {
+    font-size: 28px;
+    font-weight: 800;
+    color: #111827;
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+  }
+
+  .subtitle-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-top: 3px;
+    margin-bottom: 16px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid #f1f5f9;
+  }
+
+  .subtitle-left {
+    font-size: 13px;
+    font-weight: 500;
+    color: #4b5563;
+  }
+
+  .subtitle-right {
+    font-size: 12px;
+    color: #6b7280;
+  }
+
+  .subtitle-right a {
+    color: #111827;
+    font-weight: 600;
+    text-decoration: none;
+    border-bottom: 1px solid #d1d5db;
+    transition: border-color 0.12s ease, color 0.12s ease;
+  }
+
+  .subtitle-right a:hover {
+    color: #2563eb;
+    border-bottom-color: #2563eb;
+  }
+
+  /* Products Counter & Pagination Bar */
+  .products-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2px;
+  }
+
+  .products-title-group {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+
+  .products-title {
+    font-size: 15px;
+    font-weight: 700;
+    color: #111827;
+  }
+
+  .count-pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: #f1f5f9;
+    color: #334155;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 1px 7px;
+    border-radius: 999px;
+    border: 1px solid #e2e8f0;
+  }
+
+  .pagination-controls {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .page-btn {
+    width: 26px;
+    height: 26px;
+    border-radius: 7px;
+    border: 1px solid #e5e7eb;
+    background: #ffffff;
+    color: #374151;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.12s ease, border-color 0.12s ease;
+  }
+
+  .page-btn:hover:not(:disabled) {
+    background: #f8fafc;
+    border-color: #cbd5e1;
+  }
+
+  .page-btn:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+  }
+
+  .products-subtext {
+    font-size: 12px;
+    color: #6b7280;
+    margin-bottom: 10px;
+  }
+
+  /* 2x2 Product Grid */
+  .products-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+
+  .product-card {
+    background: #ffffff;
+    border: 1.5px solid #e5e7eb;
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    cursor: pointer;
+    overflow: hidden;
+    transition: border-color 0.12s ease, box-shadow 0.12s ease;
+  }
+
+  .product-card:hover {
+    border-color: #cbd5e1;
+  }
+
+  .product-card.selected {
+    border-color: #111827;
+    box-shadow: 0 3px 10px rgba(17, 24, 39, 0.08);
+  }
+
+  .card-top {
+    padding: 10px 10px 0;
+  }
+
+  .card-title {
+    font-size: 13px;
+    font-weight: 700;
+    color: #111827;
+    line-height: 1.25;
+    margin-bottom: 3px;
+  }
+
+  .card-summary {
+    font-size: 11px;
+    color: #4b5563;
+    line-height: 1.32;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    margin-bottom: 7px;
+  }
+
+  /* Media / Project Links Row */
+  .card-links-bar {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 6px;
+    padding: 4px 10px;
+    border-top: 1px solid #eef2f6;
+    border-bottom: 1px solid #eef2f6;
+    background: #fafbfc;
+    margin-bottom: 7px;
+  }
+
+  .media-link-btn {
+    position: relative;
+    z-index: 5;
+    width: 22px;
+    height: 22px;
+    border-radius: 6px;
+    border: 1px solid #dbeafe;
+    background: #eff6ff;
+    color: #1d4ed8;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background 0.1s ease, transform 0.1s ease;
+  }
+
+  .media-link-btn:hover {
+    background: #dbeafe;
+    transform: translateY(-0.5px);
+  }
+
+  .media-link-btn.project-btn {
+    border-color: #e2e8f0;
+    background: #ffffff;
+    color: #334155;
+  }
+
+  .media-link-btn.project-btn:hover {
+    background: #f1f5f9;
+  }
+
+  /* Now & Next Single-Line Rows */
+  .card-status-lines {
+    padding: 0 10px 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .status-line {
+    font-size: 10.5px;
+    color: #111827;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    line-height: 1.35;
+  }
+
+  .status-line strong {
+    font-weight: 700;
+    color: #111827;
+  }
+
+  /* Bottom Soft Blue Category Bar */
+  .card-icon-bar {
+    background: #eff6ff;
+    border-top: 1px solid #dbeafe;
+    padding: 7px 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .cat-circle-wrap {
+    position: relative;
+    display: inline-flex;
+  }
+
+  .cat-circle {
+    width: 26px;
+    height: 26px;
+    border-radius: 999px;
+    border: 1.5px solid transparent;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    opacity: 1 !important;
+    filter: none !important;
+    transition: transform 0.1s ease, box-shadow 0.1s ease;
+  }
+
+  .cat-circle:hover {
+    transform: scale(1.07);
+  }
+
+  .cat-blue {
+    background-color: #dbeafe;
+    color: #1d4ed8;
+    border-color: #93c5fd;
+  }
+  .cat-purple {
+    background-color: #ede9fe;
+    color: #6d28d9;
+    border-color: #c4b5fd;
+  }
+  .cat-orange {
+    background-color: #ffedd5;
+    color: #c2410c;
+    border-color: #fdba74;
+  }
+  .cat-emerald {
+    background-color: #d1fae5;
+    color: #047857;
+    border-color: #6ee7b7;
+  }
+
+  .cat-circle.active {
+    box-shadow: 0 0 0 2px #111827;
+  }
+
+  /* Instant Zero-Delay CSS Hover Tooltip */
+  .instant-tip {
+    position: absolute;
+    bottom: calc(100% + 5px);
+    left: 50%;
+    transform: translateX(-50%);
+    background: #ffffff;
+    color: #111827;
+    border: 1px solid #cbd5e1;
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.12);
+    font-size: 10px;
+    font-weight: 600;
+    padding: 3px 7px;
+    border-radius: 5px;
+    white-space: nowrap;
+    pointer-events: none;
+    opacity: 0;
+    visibility: hidden;
+    z-index: 40;
+    transition: none;
+  }
+
+  .cat-circle-wrap:hover .instant-tip,
+  .media-link-btn:hover .instant-tip {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  /* Bottom List Panel */
+  .list-panel {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 13px;
+    padding: 12px 13px;
+    position: relative;
+  }
+
+  .list-panel-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid #e2e8f0;
+  }
+
+  .list-heading-group {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .list-heading {
+    font-size: 14px;
+    font-weight: 700;
+    color: #111827;
+  }
+
+  .json-export-btn {
+    font-size: 10.5px;
+    font-weight: 600;
+    color: #475569;
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    padding: 2px 7px;
+    cursor: pointer;
+    transition: background 0.1s ease, color 0.1s ease;
+  }
+
+  .json-export-btn:hover {
+    background: #f1f5f9;
+    color: #111827;
+  }
+
+  .category-badge-wrap {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .category-badge {
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 3px 9px;
+    border-radius: 999px;
+    border: 1px solid transparent;
+    cursor: help;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  .badge-blue {
+    background: #dbeafe;
+    color: #1e40af;
+    border-color: #93c5fd;
+  }
+  .badge-purple {
+    background: #ede9fe;
+    color: #5b21b6;
+    border-color: #c4b5fd;
+  }
+  .badge-orange {
+    background: #ffedd5;
+    color: #9a3412;
+    border-color: #fdba74;
+  }
+  .badge-emerald {
+    background: #d1fae5;
+    color: #065f46;
+    border-color: #6ee7b7;
+  }
+
+  /* Wider Light-Bordered Hover Hint Popover Above & Left of Badge */
+  .hint-popover {
+    position: absolute;
+    bottom: calc(100% + 8px);
+    right: 0;
+    width: 285px;
+    background: #ffffff;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 10px;
+    box-shadow: 0 10px 24px rgba(15, 23, 42, 0.12);
+    padding: 10px 12px;
+    z-index: 50;
+    pointer-events: none;
+    opacity: 0;
+    visibility: hidden;
+    transition: none;
+  }
+
+  .category-badge-wrap:hover .hint-popover {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  .hint-popover ul {
+    list-style: disc;
+    padding-left: 15px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .hint-popover li {
+    font-size: 11.5px;
+    line-height: 1.38;
+    color: #334155;
+  }
+
+  /* Flat 4-Item List (2 Checkboxes + 2 Asset Links) */
+  .flat-items-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+
+  .todo-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    font-size: 12.5px;
+    color: #1f2937;
+    line-height: 1.35;
+    cursor: pointer;
+    padding: 3px 4px;
+    border-radius: 6px;
+    transition: background 0.1s ease;
+  }
+
+  .todo-row:hover {
+    background: #f1f5f9;
+  }
+
+  .todo-row input[type="checkbox"] {
+    margin-top: 2px;
+    width: 14px;
+    height: 14px;
+    accent-color: #111827;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
+  .todo-row.done span {
+    text-decoration: line-through;
+    color: #9ca3af;
+  }
+
+  .asset-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 12.5px;
+    color: #1d4ed8;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 7px;
+    padding: 5px 8px;
+    text-decoration: none;
+    cursor: pointer;
+    transition: border-color 0.12s ease, background 0.12s ease;
+  }
+
+  .asset-row:hover {
+    border-color: #93c5fd;
+    background: #eff6ff;
+  }
+
+  .asset-left {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    min-width: 0;
+  }
+
+  .asset-title {
+    font-weight: 500;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .asset-tag {
+    font-size: 10px;
+    font-weight: 600;
+    color: #64748b;
+    background: #f1f5f9;
+    padding: 1px 6px;
+    border-radius: 4px;
+    flex-shrink: 0;
+  }
+
+  /* Inline Preview Modal */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.55);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    z-index: 100;
+  }
+
+  .modal-backdrop.open {
+    display: flex;
+  }
+
+  .modal-card {
+    width: 100%;
+    max-width: 480px;
+    background: #ffffff;
+    border-radius: 14px;
+    border: 1px solid #e5e7eb;
+    box-shadow: 0 20px 40px rgba(15, 23, 42, 0.2);
+    overflow: hidden;
+  }
+
+  .modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 11px 14px;
+    border-bottom: 1px solid #e5e7eb;
+    background: #f8fafc;
+  }
+
+  .modal-title {
+    font-size: 13px;
+    font-weight: 700;
+    color: #111827;
+  }
+
+  .modal-close {
+    border: none;
+    background: transparent;
+    font-size: 18px;
+    line-height: 1;
+    color: #6b7280;
+    cursor: pointer;
+    padding: 2px 6px;
+  }
+
+  .modal-body {
+    padding: 14px;
+  }
+
+  .modal-iframe-wrap {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    background: #0f172a;
+    border-radius: 8px;
+    overflow: hidden;
+    margin-bottom: 10px;
+    border: 1px solid #e2e8f0;
+  }
+
+  .modal-iframe-wrap iframe {
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+
+  .modal-json-box {
+    width: 100%;
+    max-height: 300px;
+    overflow: auto;
+    background: #0f172a;
+    color: #e2e8f0;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 11px;
+    line-height: 1.45;
+    padding: 12px;
+    border-radius: 8px;
+    margin-bottom: 10px;
+    white-space: pre;
+  }
+
+  .modal-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .modal-url-text {
+    font-size: 11px;
+    color: #6b7280;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .modal-btn-group {
+    display: flex;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+
+  .btn-secondary, .btn-primary {
+    font-size: 11.5px;
+    font-weight: 600;
+    padding: 5px 10px;
+    border-radius: 7px;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .btn-secondary {
+    background: #f1f5f9;
+    color: #334155;
+    border: 1px solid #cbd5e1;
+  }
+
+  .btn-primary {
+    background: #111827;
+    color: #ffffff;
+    border: 1px solid #111827;
+  }
+</style>
+</head>
+<body>
+
+<div class="app-shell">
+  <!-- Header Hierarchy -->
+  <div class="top-tagline" id="topTagline"></div>
+  <h1 class="main-heading" id="mainHeading"></h1>
+  <div class="subtitle-row">
+    <span class="subtitle-left" id="subtitleLeft"></span>
+    <span class="subtitle-right">by <a id="authorLink" href="#" target="_blank" rel="noopener noreferrer"></a></span>
+  </div>
+
+  <!-- Products Counter & Up/Down Pagination -->
+  <div class="products-header">
+    <div class="products-title-group">
+      <span class="products-title">Products</span>
+      <span class="count-pill" id="productCountPill">8</span>
+    </div>
+    <div class="pagination-controls">
+      <button type="button" class="page-btn" id="prevPageBtn" aria-label="Previous products">↑</button>
+      <button type="button" class="page-btn" id="nextPageBtn" aria-label="Next products">↓</button>
+    </div>
+  </div>
+  <div class="products-subtext">Pick a product to see its build plan.</div>
+
+  <!-- 2x2 Product Grid -->
+  <div class="products-grid" id="productsGrid"></div>
+
+  <!-- Bottom List Panel -->
+  <div class="list-panel">
+    <div class="list-panel-header">
+      <div class="list-heading-group">
+        <span class="list-heading">List</span>
+        <button type="button" class="json-export-btn" id="viewJsonBtn" title="Inspect abstracted JSON data">{ } JSON</button>
+      </div>
+      <div class="category-badge-wrap">
+        <span class="category-badge badge-blue" id="activeCategoryBadge">Discovery &amp; Market</span>
+        <div class="hint-popover" id="hintPopover">
+          <ul id="hintList"></ul>
+        </div>
+      </div>
+    </div>
+    <ul class="flat-items-list" id="flatItemsList"></ul>
+  </div>
+</div>
+
+<!-- Inline Modal for Videos, Assets & JSON Inspector -->
+<div class="modal-backdrop" id="previewModal">
+  <div class="modal-card">
+    <div class="modal-header">
+      <span class="modal-title" id="modalTitle">Preview</span>
+      <button type="button" class="modal-close" id="modalCloseBtn" aria-label="Close">×</button>
+    </div>
+    <div class="modal-body" id="modalBody"></div>
+  </div>
+</div>
+
+<!-- Abstracted Product & Studio JSON Data Store -->
+<script type="application/json" id="trousers-data">
+{
+  "studio": {
+    "name": "Trousers",
+    "tagline": "Trousers \u2014 An agentification harness tool for multiple products",
+    "heading": "I wonder if...",
+    "subtitle": "a product management studio",
+    "author": {
+      "name": "Ian Moss",
+      "url": "https://ianmoss.com"
+    }
+  },
+  "categories": {
+    "discovery": {
+      "id": "discovery",
+      "label": "Discovery & Market",
+      "hints": [
+        "Run 5 problem-first customer interviews before writing feature specs.",
+        "Test willingness-to-pay with concrete pricing anchors or pre-order asks.",
+        "Size bottom-up TAM and map top 3 competitor workflow gaps.",
+        "Identify one repeatable acquisition channel where ICP buyers already gather."
+      ]
+    },
+    "strategy": {
+      "id": "strategy",
+      "label": "Strategy & Roadmap",
+      "hints": [
+        "Sharpen the 1-sentence value hook around a measurable outcome.",
+        "Sequence Now / Next / Later milestones around highest-risk assumptions.",
+        "Cut nice-to-have scope so v1 ships inside a single focused sprint.",
+        "Define clear packaging tiers and target margin before launch."
+      ]
+    },
+    "ux_eng": {
+      "id": "ux_eng",
+      "label": "UX & Engineering",
+      "hints": [
+        "Eliminate onboarding friction so users hit value within 60 seconds.",
+        "Prototype core user flows in clickable wireframes before heavy coding.",
+        "Validate technical feasibility and API rate limits with a quick spike.",
+        "Keep data schemas modular so multi-product agents share clean state."
+      ]
+    },
+    "kpis": {
+      "id": "kpis",
+      "label": "KPIs & Feedback",
+      "hints": [
+        "Instrument one North Star activation metric and track weekly cohort retention.",
+        "Run live user smoke tests to catch drop-offs in real sessions.",
+        "Tag qualitative feedback themes directly to upcoming roadmap items.",
+        "Run lightweight A/B copy or flow experiments on high-traffic steps."
+      ]
+    }
+  },
+  "products": [
+    {
+      "id": "trousers",
+      "title": "Trousers",
+      "summary": "Multi-product agentification harness & studio tracker",
+      "now": "Portfolio card UI",
+      "next": "Wire track canvas",
+      "links": {
+        "videoUrl": "",
+        "projectUrl": ""
+      },
+      "sections": {
+        "discovery": {
+          "todos": [
+            {
+              "text": "Interview 4 solo founders managing multiple side products",
+              "done": true
+            },
+            {
+              "text": "Benchmark Notion & Linear multi-project templates",
+              "done": false
+            }
+          ],
+          "assets": [
+            {
+              "title": "Founder workflow interview notes",
+              "tag": "Doc",
+              "url": "https://ianmoss.com"
+            },
+            {
+              "title": "PM tool landscape matrix",
+              "tag": "Sheet",
+              "url": "https://ianmoss.com"
+            }
+          ]
+        },
+        "strategy": {
+          "todos": [
+            {
+              "text": "Lock 4-pillar product management taxonomy across cards",
+              "done": true
+            },
+            {
+              "text": "Prioritize Q4 studio milestones for top 3 products",
+              "done": false
+            }
+          ],
+          "assets": [
+            {
+              "title": "Studio roadmap sequence",
+              "tag": "Roadmap",
+              "url": "https://ianmoss.com"
+            },
+            {
+              "title": "Trousers v1 scope brief",
+              "tag": "Spec",
+              "url": "https://ianmoss.com"
+            }
+          ]
+        },
+        "ux_eng": {
+          "todos": [
+            {
+              "text": "Merge with Claude",
+              "done": false
+            },
+            {
+              "text": "Abstract data into JSON",
+              "done": true
+            }
+          ],
+          "assets": [
+            {
+              "title": "Component layout wireframe",
+              "tag": "Figma",
+              "url": "https://ianmoss.com"
+            },
+            {
+              "title": "JSON schema spec",
+              "tag": "JSON",
+              "url": "https://ianmoss.com"
+            }
+          ]
+        },
+        "kpis": {
+          "todos": [
+            {
+              "text": "Track daily active studio check-ins per product",
+              "done": false
+            },
+            {
+              "text": "Review task completion velocity across 8 projects",
+              "done": false
+            }
+          ],
+          "assets": [
+            {
+              "title": "Studio telemetry dashboard",
+              "tag": "KPIs",
+              "url": "https://ianmoss.com"
+            },
+            {
+              "title": "Weekly sprint retro log",
+              "tag": "Notes",
+              "url": "https://ianmoss.com"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "voice-browser",
+      "title": "Voice browser agent",
+      "summary": "Hands-free web navigation and form filling by voice",
+      "now": "Core voice loop",
+      "next": "5 user smoke tests",
+      "links": {
+        "videoUrl": "",
+        "projectUrl": ""
+      },
+      "sections": {
+        "discovery": {
+          "todos": [
+            {
+              "text": "Shadow 5 power users filling repetitive CRM forms",
+              "done": true
+            },
+            {
+              "text": "Validate accessibility & hands-free buyer segment",
+              "done": false
+            }
+          ],
+          "assets": [
+            {
+              "title": "Voice UX pain-point transcripts",
+              "tag": "Notes",
+              "url": "https://ianmoss.com"
+            },
+            {
+              "title": "Browser agent competitor teardown",
+              "tag": "Deck",
+              "url": "https://ianmoss.com"
+            }
+          ]
+        },
+        "strategy": {
+          "todos": [
+            {
+              "text": "Define freemium minute cap vs Pro monthly tier",
+              "done": false
+            },
+            {
+              "text": "Narrow v1 to Chrome form-fill & tab commands",
+              "done": true
+            }
+          ],
+          "assets": [
+            {
+              "title": "Pricing & unit economics model",
+              "tag": "Sheet",
+              "url": "https://ianmoss.com"
+            },
+            {
+              "title": "v1 command grammar roadmap",
+              "tag": "Doc",
+              "url": "https://ianmoss.com"
+            }
+          ]
+        },
+        "ux_eng": {
+          "todos": [
+            {
+              "text": "Reduce speech-to-DOM action latency under 600ms",
+              "done": false
+            },
+            {
+              "text": "Design floating voice confirmation pill overlay",
+              "done": false
+            }
+          ],
+          "assets": [
+            {
+              "title": "DOM selector engine architecture",
+              "tag": "Spec",
+              "url": "https://ianmoss.com"
+            },
+            {
+              "title": "Voice HUD interaction prototype",
+              "tag": "Figma",
+              "url": "https://ianmoss.com"
+            }
+          ]
+        },
+        "kpis": {
+          "todos": [
+            {
+              "text": "Measure form-completion success rate across 20 sites",
+              "done": false
+            },
+            {
+              "text": "Log voice intent fallback errors during beta",
+              "done": false
+            }
+          ],
+          "assets": [
+            {
+              "title": "Latency & accuracy benchmark",
+              "tag": "Metrics",
+              "url": "https://ianmoss.com"
+            },
+            {
+              "title": "5-user smoke test recordings",
+              "tag": "Video",
+              "url": "https://ianmoss.com"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "recruitment-rematch",
+      "title": "Recruitment rematching",
+      "summary": "Re-engages silver-medalist candidates for new roles",
+      "now": "Recruiter interviews",
+      "next": "Bottom-up TAM check",
+      "links": {
+        "videoUrl": "",
+        "projectUrl": ""
+      },
+      "sections": {
+        "discovery": {
+          "todos": [
+            {
+              "text": "Complete 6 discovery calls with agency recruiters",
+              "done": true
+            },
+            {
+              "text": "Calculate bottom-up TAM across mid-market tech firms",
+              "done": false
+            }
+          ],
+          "assets": [
+            {
+              "title": "Recruiter ATS workflow notes",
+              "tag": "Doc",
+              "url": "https://ianmoss.com"
+            },
+            {
+              "title": "ATS marketplace sizing model",
+              "tag": "Sheet",
+              "url": "https://ianmoss.com"
+            }
+          ]
+        },
+        "strategy": {
+          "todos": [
+            {
+              "text": "Position around zero-sourcer warm pipeline reactivation",
+              "done": false
+            },
+            {
+              "text": "Scope Greenhouse & Lever CSV import for MVP",
+              "done": false
+            }
+          ],
+          "assets": [
+            {
+              "title": "Outbound recruiter pitch deck",
+              "tag": "Deck",
+              "url": "https://ianmoss.com"
+            },
+            {
+              "title": "MVP integration priority list",
+              "tag": "Spec",
+              "url": "https://ianmoss.com"
+            }
+          ]
+        },
+        "ux_eng": {
+          "todos": [
+            {
+              "text": "Build semantic candidate-to-JD matching scorer",
+              "done": false
+            },
+            {
+              "text": "Draft 1-click recruiter approval email preview",
+              "done": false
+            }
+          ],
+          "assets": [
+            {
+              "title": "Embedding match pipeline diagram",
+              "tag": "Arch",
+              "url": "https://ianmoss.com"
+            },
+            {
+              "title": "Candidate shortlist UI mockup",
+              "tag": "Figma",
+              "url": "https://ianmoss.com"
+            }
+          ]
+        },
+        "kpis": {
+          "todos": [
+            {
+              "text": "Target >35% candidate reply rate on warm outreach",
+              "done": false
+            },
+            {
+              "text": "Track interviews booked per 100 silver medalists",
+              "done": false
+            }
+          ],
+          "assets": [
+            {
+              "title": "Outreach conversion funnel",
+              "tag": "KPIs",
+              "url": "https://ianmoss.com"
+            },
+            {
+              "title": "Pilot recruiter feedback log",
+              "tag": "Notes",
+              "url": "https://ianmoss.com"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "linkedin-contacts",
+      "title": "LinkedIn contacts: keeping in touch",
+      "summary": "Nudges timely warm follow-ups with key network ties",
+      "now": "ICP & pain validation",
+      "next": "1-page waitlist test",
+      "links": {
+        "videoUrl": "",
+        "projectUrl": ""
+      },
+      "sections": {
+        "discovery": {
+          "todos": [
+            {
+              "text": "Interview 5 fractional execs & consultants on CRM habits",
+              "done": true
+            },
+            {
+              "text": "Test $19/mo willingness-to-pay on waitlist page",
+              "done": false
+            }
+          ],
+          "assets": [
+            {
+              "title": "Network decay interview summary",
+              "tag": "Doc",
+              "url": "https://ianmoss.com"
+            },
+            {
+              "title": "Personal CRM competitor audit",
+              "tag": "Sheet",
+              "url": "https://ianmoss.com"
+            }
+          ]
+        },
+        "strategy": {
+          "todos": [
+            {
+              "text": "Craft 1-sentence hook around 'never let warm ties go cold'",
+              "done": true
+            },
+            {
+              "text": "Sequence LinkedIn archive import before live sync",
+              "done": false
+            }
+          ],
+          "assets": [
+            {
+              "title": "Waitlist landing page copy",
+              "tag": "Copy",
+              "url": "https://ianmoss.com"
+            },
+            {
+              "title": "2-week MVP release plan",
+              "tag": "Roadmap",
+              "url": "https://ianmoss.com"
+            }
+          ]
+        },
+        "ux_eng": {
+          "todos": [
+            {
+              "text": "Parse LinkedIn Connections.csv with cadence tags",
+              "done": false
+            },
+            {
+              "text": "Design weekly 5-person digest card UI",
+              "done": false
+            }
+          ],
+          "assets": [
+            {
+              "title": "Digest email & card wireframe",
+              "tag": "Figma",
+              "url": "https://ianmoss.com"
+            },
+            {
+              "title": "CSV parser & reminder rules",
+              "tag": "Spec",
+              "url": "https://ianmoss.com"
+            }
+          ]
+        },
+        "kpis": {
+          "todos": [
+            {
+              "text": "Hit 15% visitor-to-waitlist signup conversion",
+              "done": false
+            },
+            {
+              "text": "Measure weekly follow-up messages sent per user",
+              "done": false
+            }
+          ],
+          "assets": [
+            {
+              "title": "Waitlist signup analytics",
+              "tag": "KPIs",
+              "url": "https://ianmoss.com"
+            },
+            {
+              "title": "Beta user cadence feedback",
+              "tag": "Notes",
+              "url": "https://ianmoss.com"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "custom-checkout",
+      "title": "Custom checkout progress for clothing",
+      "summary": "Dynamic fit & reward milestones inside apparel carts",
+      "now": "Shopify competitor audit",
+      "next": "Merchant WTP calls",
+      "links": {
+        "videoUrl": "https://www.loom.com/share/63b00630734143e896a6a233024cb538",
+        "projectUrl": "https://ianmoss.com/made/outfitbuilder/stick_and_co.html"
+      },
+      "sections": {
+        "discovery": {
+          "todos": [
+            {
+              "text": "Run 5 merchant WTP calls with DTC apparel founders",
+              "done": false
+            },
+            {
+              "text": "Audit top 8 Shopify cart-drawer upsell apps",
+              "done": true
+            }
+          ],
+          "assets": [
+            {
+              "title": "Shopify app store gap analysis",
+              "tag": "Sheet",
+              "url": "https://ianmoss.com"
+            },
+            {
+              "title": "Apparel AOV uplift case notes",
+              "tag": "Doc",
+              "url": "https://ianmoss.com"
+            }
+          ]
+        },
+        "strategy": {
+          "todos": [
+            {
+              "text": "Position around 'complete the outfit' AOV lift",
+              "done": true
+            },
+            {
+              "text": "Set performance-tiered Shopify app pricing",
+              "done": false
+            }
+          ],
+          "assets": [
+            {
+              "title": "Outfit progress value prop deck",
+              "tag": "Deck",
+              "url": "https://ianmoss.com"
+            },
+            {
+              "title": "Shopify App Store launch checklist",
+              "tag": "Plan",
+              "url": "https://ianmoss.com"
+            }
+          ]
+        },
+        "ux_eng": {
+          "todos": [
+            {
+              "text": "Refine outfit silhouette progress bar transitions",
+              "done": true
+            },
+            {
+              "text": "Test Shopify Checkout UI Extension bundle size",
+              "done": false
+            }
+          ],
+          "assets": [
+            {
+              "title": "Stick & Co interactive prototype",
+              "tag": "Live",
+              "url": "https://ianmoss.com/made/outfitbuilder/stick_and_co.html"
+            },
+            {
+              "title": "Outfit walkthrough Loom video",
+              "tag": "Loom",
+              "url": "https://www.loom.com/share/63b00630734143e896a6a233024cb538"
+            }
+          ]
+        },
+        "kpis": {
+          "todos": [
+            {
+              "text": "Track +12% average order value lift in pilot store",
+              "done": false
+            },
+            {
+              "text": "Monitor cart-to-checkout drop-off rate",
+              "done": false
+            }
+          ],
+          "assets": [
+            {
+              "title": "Cart conversion experiment plan",
+              "tag": "KPIs",
+              "url": "https://ianmoss.com"
+            },
+            {
+              "title": "Shopper usability test clips",
+              "tag": "Notes",
+              "url": "https://ianmoss.com"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "tech-radar",
+      "title": "Tech Radar",
+      "summary": "Tracks emerging stack shifts tailored to your repos",
+      "now": "Define v1 MVP scope",
+      "next": "Loom demo drop",
+      "links": {
+        "videoUrl": "",
+        "projectUrl": ""
+      },
+      "sections": {
+        "discovery": {
+          "todos": [
+            {
+              "text": "Interview 5 staff engineers on dependency tracking pain",
+              "done": false
+            },
+            {
+              "text": "Compare ThoughtWorks Radar vs automated repo scanners",
+              "done": true
+            }
+          ],
+          "assets": [
+            {
+              "title": "Engineering leader interview notes",
+              "tag": "Doc",
+              "url": "https://ianmoss.com"
+            },
+            {
+              "title": "DevTool radar market map",
+              "tag": "Sheet",
+              "url": "https://ianmoss.com"
+            }
+          ]
+        },
+        "strategy": {
+          "todos": [
+            {
+              "text": "Lock v1 MVP to GitHub package.json & lockfile scan",
+              "done": true
+            },
+            {
+              "text": "Draft team tier pricing per connected repository",
+              "done": false
+            }
+          ],
+          "assets": [
+            {
+              "title": "Tech Radar v1 product brief",
+              "tag": "Spec",
+              "url": "https://ianmoss.com"
+            },
+            {
+              "title": "Q4 engineering roadmap",
+              "tag": "Plan",
+              "url": "https://ianmoss.com"
+            }
+          ]
+        },
+        "ux_eng": {
+          "todos": [
+            {
+              "text": "Build GitHub webhook parser for dependency diffs",
+              "done": false
+            },
+            {
+              "text": "Design Adopt / Trial / Assess quadrant visual",
+              "done": false
+            }
+          ],
+          "assets": [
+            {
+              "title": "Radar quadrant UI component",
+              "tag": "Figma",
+              "url": "https://ianmoss.com"
+            },
+            {
+              "title": "Repo scanner worker architecture",
+              "tag": "Arch",
+              "url": "https://ianmoss.com"
+            }
+          ]
+        },
+        "kpis": {
+          "todos": [
+            {
+              "text": "Measure weekly radar digest open & click rate",
+              "done": false
+            },
+            {
+              "text": "Record 90-second Loom demo for DevTwitter drop",
+              "done": false
+            }
+          ],
+          "assets": [
+            {
+              "title": "Repo activation funnel",
+              "tag": "KPIs",
+              "url": "https://ianmoss.com"
+            },
+            {
+              "title": "Alpha engineer feedback log",
+              "tag": "Notes",
+              "url": "https://ianmoss.com"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "meet-again",
+      "title": "Meet Again",
+      "summary": "Turns one-off event intros into scheduled follow-ups",
+      "now": "1-sentence value hook",
+      "next": "Founder community test",
+      "links": {
+        "videoUrl": "",
+        "projectUrl": ""
+      },
+      "sections": {
+        "discovery": {
+          "todos": [
+            {
+              "text": "Survey 10 conference attendees on post-event drop-off",
+              "done": true
+            },
+            {
+              "text": "Evaluate mobile QR badge vs SMS intro capture",
+              "done": false
+            }
+          ],
+          "assets": [
+            {
+              "title": "Event networking friction survey",
+              "tag": "Sheet",
+              "url": "https://ianmoss.com"
+            },
+            {
+              "title": "Contact app competitor teardown",
+              "tag": "Doc",
+              "url": "https://ianmoss.com"
+            }
+          ]
+        },
+        "strategy": {
+          "todos": [
+            {
+              "text": "Refine 1-sentence hook for founder meetup test",
+              "done": true
+            },
+            {
+              "text": "Scope zero-app-install mobile web flow for v1",
+              "done": false
+            }
+          ],
+          "assets": [
+            {
+              "title": "Founder community launch plan",
+              "tag": "Plan",
+              "url": "https://ianmoss.com"
+            },
+            {
+              "title": "v1 user journey & scope",
+              "tag": "Spec",
+              "url": "https://ianmoss.com"
+            }
+          ]
+        },
+        "ux_eng": {
+          "todos": [
+            {
+              "text": "Build 10-second voice/text context note capture",
+              "done": false
+            },
+            {
+              "text": "Auto-generate calendar invite & warm intro email",
+              "done": false
+            }
+          ],
+          "assets": [
+            {
+              "title": "Mobile capture screen flow",
+              "tag": "Figma",
+              "url": "https://ianmoss.com"
+            },
+            {
+              "title": "Calendar & email webhook spec",
+              "tag": "Spec",
+              "url": "https://ianmoss.com"
+            }
+          ]
+        },
+        "kpis": {
+          "todos": [
+            {
+              "text": "Track % of event intros converted to booked calls",
+              "done": false
+            },
+            {
+              "text": "Run live smoke test at next local founder mixer",
+              "done": false
+            }
+          ],
+          "assets": [
+            {
+              "title": "Follow-up conversion tracker",
+              "tag": "KPIs",
+              "url": "https://ianmoss.com"
+            },
+            {
+              "title": "Meetup pilot feedback notes",
+              "tag": "Notes",
+              "url": "https://ianmoss.com"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "awesome-feedback",
+      "title": "Awesome feedback",
+      "summary": "Distills raw user reactions into build-ready signals",
+      "now": "Channel mapping",
+      "next": "Clickable sandbox",
+      "links": {
+        "videoUrl": "",
+        "projectUrl": ""
+      },
+      "sections": {
+        "discovery": {
+          "todos": [
+            {
+              "text": "Map top 5 feedback channels (Slack, Loom, email, X)",
+              "done": true
+            },
+            {
+              "text": "Interview 4 PMs on weekly triage bottlenecks",
+              "done": false
+            }
+          ],
+          "assets": [
+            {
+              "title": "Feedback channel taxonomy",
+              "tag": "Doc",
+              "url": "https://ianmoss.com"
+            },
+            {
+              "title": "Voice-of-customer tool comparison",
+              "tag": "Sheet",
+              "url": "https://ianmoss.com"
+            }
+          ]
+        },
+        "strategy": {
+          "todos": [
+            {
+              "text": "Define signal-to-ticket clustering rules for MVP",
+              "done": false
+            },
+            {
+              "text": "Create interactive sandbox demo with sample dataset",
+              "done": false
+            }
+          ],
+          "assets": [
+            {
+              "title": "Product signal scoring rubric",
+              "tag": "Spec",
+              "url": "https://ianmoss.com"
+            },
+            {
+              "title": "v1 feature prioritization board",
+              "tag": "Plan",
+              "url": "https://ianmoss.com"
+            }
+          ]
+        },
+        "ux_eng": {
+          "todos": [
+            {
+              "text": "Build LLM deduplication pipeline for raw snippets",
+              "done": false
+            },
+            {
+              "text": "Design clickable signal-to-spec drawer UI",
+              "done": false
+            }
+          ],
+          "assets": [
+            {
+              "title": "Clickable sandbox wireframe",
+              "tag": "Figma",
+              "url": "https://ianmoss.com"
+            },
+            {
+              "title": "Clustering prompt & JSON schema",
+              "tag": "JSON",
+              "url": "https://ianmoss.com"
+            }
+          ]
+        },
+        "kpis": {
+          "todos": [
+            {
+              "text": "Measure time saved per weekly feedback triage",
+              "done": false
+            },
+            {
+              "text": "Validate cluster precision on 200 real user notes",
+              "done": false
+            }
+          ],
+          "assets": [
+            {
+              "title": "Signal accuracy eval sheet",
+              "tag": "Metrics",
+              "url": "https://ianmoss.com"
+            },
+            {
+              "title": "PM sandbox test reactions",
+              "tag": "Notes",
+              "url": "https://ianmoss.com"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}
+</script>
+
+<script>
+  const CATEGORY_UI = {
+    discovery: {
+      colorClass: "cat-blue",
+      badgeClass: "badge-blue",
+      iconSvg: `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>`
+    },
+    strategy: {
+      colorClass: "cat-purple",
+      badgeClass: "badge-purple",
+      iconSvg: `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"/><line x1="9" y1="3" x2="9" y2="18"/><line x1="15" y1="6" x2="15" y2="21"/></svg>`
+    },
+    ux_eng: {
+      colorClass: "cat-orange",
+      badgeClass: "badge-orange",
+      iconSvg: `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>`
+    },
+    kpis: {
+      colorClass: "cat-emerald",
+      badgeClass: "badge-emerald",
+      iconSvg: `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>`
+    }
+  };
+
+  const CATEGORY_ORDER = ["discovery", "strategy", "ux_eng", "kpis"];
+
+  // Load state from embedded JSON (and support optional external trousers-products.json override when hosted)
+  let APP_DATA = JSON.parse(document.getElementById("trousers-data").textContent);
+
+  let currentPage = 0;
+  const PAGE_SIZE = 4;
+  let selectedProductId = APP_DATA.products[0].id;
+  let selectedCategoryId = "ux_eng";
+
+  const productsGrid = document.getElementById("productsGrid");
+  const prevPageBtn = document.getElementById("prevPageBtn");
+  const nextPageBtn = document.getElementById("nextPageBtn");
+  const activeCategoryBadge = document.getElementById("activeCategoryBadge");
+  const hintList = document.getElementById("hintList");
+  const flatItemsList = document.getElementById("flatItemsList");
+
+  const previewModal = document.getElementById("previewModal");
+  const modalTitle = document.getElementById("modalTitle");
+  const modalBody = document.getElementById("modalBody");
+  const modalCloseBtn = document.getElementById("modalCloseBtn");
+
+  function renderHeader() {
+    document.getElementById("topTagline").textContent = APP_DATA.studio.tagline;
+    document.getElementById("mainHeading").textContent = APP_DATA.studio.heading;
+    document.getElementById("subtitleLeft").textContent = APP_DATA.studio.subtitle;
+    const authorLink = document.getElementById("authorLink");
+    authorLink.textContent = APP_DATA.studio.author.name;
+    authorLink.href = APP_DATA.studio.author.url;
+    document.getElementById("productCountPill").textContent = APP_DATA.products.length;
+  }
+
+  function openPreviewModal(title, url, isVideo) {
+    modalTitle.textContent = title;
+    let embedUrl = url;
+    if (isVideo && url.includes("loom.com/share/")) {
+      embedUrl = url.replace("loom.com/share/", "loom.com/embed/");
+    }
+
+    modalBody.innerHTML = `
+      <div class="modal-iframe-wrap">
+        <iframe src="${embedUrl}" allowfullscreen allow="autoplay; fullscreen"></iframe>
+      </div>
+      <div class="modal-actions">
+        <span class="modal-url-text">${url}</span>
+        <div class="modal-btn-group">
+          <button type="button" class="btn-secondary" id="copyModalBtn">Copy URL</button>
+          <a href="${url}" target="_blank" rel="noopener noreferrer" class="btn-primary">Open in new tab ↗</a>
+        </div>
+      </div>
+    `;
+
+    document.getElementById("copyModalBtn").addEventListener("click", (e) => {
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(url);
+        e.target.textContent = "Copied!";
+        setTimeout(() => { e.target.textContent = "Copy URL"; }, 1400);
+      }
+    });
+
+    previewModal.classList.add("open");
+  }
+
+  function openJsonModal() {
+    const formatted = JSON.stringify(APP_DATA, null, 2);
+    modalTitle.textContent = "trousers-products.json";
+    modalBody.innerHTML = `
+      <pre class="modal-json-box">${formatted.replace(/</g, "&lt;").replace(/>/g, "&gt;")}</pre>
+      <div class="modal-actions">
+        <span class="modal-url-text">${APP_DATA.products.length} products · 4 sections each</span>
+        <div class="modal-btn-group">
+          <button type="button" class="btn-secondary" id="copyJsonBtn">Copy JSON</button>
+          <button type="button" class="btn-primary" id="downloadJsonBtn">Download .json</button>
+        </div>
+      </div>
+    `;
+
+    document.getElementById("copyJsonBtn").addEventListener("click", (e) => {
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(formatted);
+        e.target.textContent = "Copied!";
+        setTimeout(() => { e.target.textContent = "Copy JSON"; }, 1400);
+      }
+    });
+
+    document.getElementById("downloadJsonBtn").addEventListener("click", () => {
+      const blob = new Blob([formatted], { type: "application/json" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "trousers-products.json";
+      a.click();
+      URL.revokeObjectURL(a.href);
+    });
+
+    previewModal.classList.add("open");
+  }
+
+  modalCloseBtn.addEventListener("click", () => {
+    previewModal.classList.remove("open");
+    modalBody.innerHTML = "";
+  });
+
+  previewModal.addEventListener("click", (e) => {
+    if (e.target === previewModal) {
+      previewModal.classList.remove("open");
+      modalBody.innerHTML = "";
+    }
+  });
+
+  document.getElementById("viewJsonBtn").addEventListener("click", openJsonModal);
+
+  function renderGrid() {
+    const start = currentPage * PAGE_SIZE;
+    const visibleProducts = APP_DATA.products.slice(start, start + PAGE_SIZE);
+
+    prevPageBtn.disabled = currentPage === 0;
+    nextPageBtn.disabled = start + PAGE_SIZE >= APP_DATA.products.length;
+
+    productsGrid.innerHTML = "";
+
+    visibleProducts.forEach((product) => {
+      const isSelected = product.id === selectedProductId;
+      const card = document.createElement("div");
+      card.className = "product-card" + (isSelected ? " selected" : "");
+
+      const videoUrl = product.links && product.links.videoUrl;
+      const projectUrl = product.links && product.links.projectUrl;
+
+      let linksHtml = "";
+      if (videoUrl || projectUrl) {
+        linksHtml += `<div class="card-links-bar">`;
+        if (videoUrl) {
+          linksHtml += `
+            <a href="${videoUrl}" target="_blank" rel="noopener noreferrer" class="media-link-btn video-btn" data-url="${videoUrl}" data-title="${product.title} — Video" data-video="true" aria-label="Watch video">
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+              <span class="instant-tip">Watch video</span>
+            </a>`;
+        }
+        if (projectUrl) {
+          linksHtml += `
+            <a href="${projectUrl}" target="_blank" rel="noopener noreferrer" class="media-link-btn project-btn" data-url="${projectUrl}" data-title="${product.title} — Link" data-video="false" aria-label="Open project link">
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+              <span class="instant-tip">Open link</span>
+            </a>`;
+        }
+        linksHtml += `</div>`;
+      }
+
+      const iconsHtml = CATEGORY_ORDER.map((catKey) => {
+        const catMeta = APP_DATA.categories[catKey];
+        const ui = CATEGORY_UI[catKey];
+        const activeClass = isSelected && selectedCategoryId === catKey ? " active" : "";
+        return `
+          <div class="cat-circle-wrap">
+            <button type="button" class="cat-circle ${ui.colorClass}${activeClass}" data-product-id="${product.id}" data-cat-id="${catKey}" aria-label="${catMeta.label}">
+              ${ui.iconSvg}
+            </button>
+            <span class="instant-tip">${catMeta.label}</span>
+          </div>`;
+      }).join("");
+
+      card.innerHTML = `
+        <div>
+          <div class="card-top">
+            <div class="card-title">${product.title}</div>
+            <div class="card-summary">${product.summary}</div>
+          </div>
+          ${linksHtml}
+          <div class="card-status-lines">
+            <div class="status-line"><strong>Now:</strong> ${product.now}</div>
+            <div class="status-line"><strong>Next:</strong> ${product.next}</div>
+          </div>
+        </div>
+        <div class="card-icon-bar">
+          ${iconsHtml}
+        </div>
+      `;
+
+      card.addEventListener("click", () => {
+        selectedProductId = product.id;
+        renderAll();
+      });
+
+      card.querySelectorAll(".media-link-btn").forEach((linkEl) => {
+        linkEl.addEventListener("click", (e) => {
+          e.stopPropagation();
+          e.preventDefault();
+          const url = linkEl.getAttribute("data-url");
+          const title = linkEl.getAttribute("data-title");
+          const isVideo = linkEl.getAttribute("data-video") === "true";
+          openPreviewModal(title, url, isVideo);
+        });
+      });
+
+      card.querySelectorAll(".cat-circle").forEach((btn) => {
+        btn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          selectedProductId = btn.getAttribute("data-product-id");
+          selectedCategoryId = btn.getAttribute("data-cat-id");
+          renderAll();
+        });
+      });
+
+      productsGrid.appendChild(card);
+    });
+  }
+
+  function renderListPanel() {
+    const product = APP_DATA.products.find((p) => p.id === selectedProductId) || APP_DATA.products[0];
+    const catMeta = APP_DATA.categories[selectedCategoryId] || APP_DATA.categories.discovery;
+    const ui = CATEGORY_UI[selectedCategoryId] || CATEGORY_UI.discovery;
+
+    activeCategoryBadge.textContent = catMeta.label;
+    activeCategoryBadge.className = "category-badge " + ui.badgeClass;
+
+    hintList.innerHTML = catMeta.hints.map((h) => `<li>${h}</li>`).join("");
+
+    const sectionData = product.sections[selectedCategoryId] || { todos: [], assets: [] };
+    flatItemsList.innerHTML = "";
+
+    sectionData.todos.forEach((todo) => {
+      const li = document.createElement("li");
+      const label = document.createElement("label");
+      label.className = "todo-row" + (todo.done ? " done" : "");
+      const checkbox = document.createElement("input");
+      checkbox.type = "checkbox";
+      checkbox.checked = !!todo.done;
+      checkbox.addEventListener("change", () => {
+        todo.done = checkbox.checked;
+        label.classList.toggle("done", todo.done);
+      });
+      const span = document.createElement("span");
+      span.textContent = todo.text;
+      label.appendChild(checkbox);
+      label.appendChild(span);
+      li.appendChild(label);
+      flatItemsList.appendChild(li);
+    });
+
+    sectionData.assets.forEach((asset) => {
+      const li = document.createElement("li");
+      const a = document.createElement("a");
+      a.href = asset.url;
+      a.target = "_blank";
+      a.rel = "noopener noreferrer";
+      a.className = "asset-row";
+      a.innerHTML = `
+        <span class="asset-left">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+          <span class="asset-title">${asset.title}</span>
+        </span>
+        <span class="asset-tag">${asset.tag} ↗</span>
+      `;
+      a.addEventListener("click", (e) => {
+        e.preventDefault();
+        const isVideo = asset.url.includes("loom.com");
+        openPreviewModal(`${product.title} — ${asset.title}`, asset.url, isVideo);
+      });
+      li.appendChild(a);
+      flatItemsList.appendChild(li);
+    });
+  }
+
+  function renderAll() {
+    renderHeader();
+    renderGrid();
+    renderListPanel();
+  }
+
+  prevPageBtn.addEventListener("click", () => {
+    if (currentPage > 0) {
+      currentPage--;
+      renderGrid();
+    }
+  });
+
+  nextPageBtn.addEventListener("click", () => {
+    if ((currentPage + 1) * PAGE_SIZE < APP_DATA.products.length) {
+      currentPage++;
+      renderGrid();
+    }
+  });
+
+  // Attempt to load external trousers-products.json if served over HTTP(S), falling back cleanly to embedded JSON
+  if (window.location.protocol.startsWith("http")) {
+    fetch("./trousers-products.json")
+      .then((res) => (res.ok ? res.json() : null))
+      .then((externalData) => {
+        if (externalData && Array.isArray(externalData.products)) {
+          APP_DATA = externalData;
+          renderAll();
+        }
+      })
+      .catch(() => {});
+  }
+
+  renderAll();
+</script>
+</body>
+</html>

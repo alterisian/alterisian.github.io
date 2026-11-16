@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Projects</title>
+<style>
+:root{--bg:#f2f4f7;--surface:#fff;--ink:#16202b;--muted:#5b6775;--line:#d5dbe3;--purple:#5b4bc4;--purple-t:#ebe8fa;--coral:#c8452c;--coral-t:#fbe9e4;--slate:#4d5a69;--slate-t:#e6eaef;--teal:#1f7a6d;--teal-t:#e0f2ef;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#11161c;--surface:#1a212a;--ink:#e8edf2;--muted:#98a4b3;--line:#2c3642;--purple:#a99cf5;--purple-t:#2a2547;--coral:#f2937e;--coral-t:#3d2620;--slate:#a9b5c3;--slate-t:#242c36;--teal:#6fd0c0;--teal-t:#1c3430;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#11161c;--surface:#1a212a;--ink:#e8edf2;--muted:#98a4b3;--line:#2c3642;--purple:#a99cf5;--purple-t:#2a2547;--coral:#f2937e;--coral-t:#3d2620;--slate:#a9b5c3;--slate-t:#242c36;--teal:#6fd0c0;--teal-t:#1c3430;color-scheme:dark}
+*,*:before,*:after{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Avenir Next","Segoe UI",system-ui,sans-serif}
+.wrap{max-width:1180px;margin:0 auto;padding:28px 18px 56px;display:grid;grid-template-columns:minmax(0,760px);justify-content:center;gap:28px;align-items:start}
+.wrap.has-left,.wrap.has-right{justify-content:stretch}
+.wrap.has-left{grid-template-columns:300px minmax(0,1fr)}
+.wrap.has-right{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}
+.wrap.has-left.has-right{grid-template-columns:260px minmax(0,1fr) minmax(0,1.1fr);max-width:1500px}
+main{min-width:0}
+h1{font-size:1.5rem;line-height:1.25;margin:0 0 6px;letter-spacing:-.01em}
+.lede{color:var(--muted);margin:0 0 24px}
+.flow{display:flex;flex-wrap:wrap;align-items:stretch;gap:8px}
+.arr{align-self:center;color:var(--muted);font-size:1.1rem}
+.arr:before{content:"\2192"}
+.node{flex:1 1 120px;text-align:left;font:inherit;color:var(--ink);background:var(--tint);border:1.5px solid transparent;border-radius:10px;padding:12px 12px 10px;cursor:pointer;display:flex;flex-direction:column;gap:2px}
+.node:hover{border-color:var(--edge)}
+.node:focus-visible,.reset:focus-visible,.item input:focus-visible,.txt:focus-visible,.close:focus-visible,.x:focus-visible,.card:focus-visible,.back:focus-visible{outline:3px solid var(--edge);outline-offset:2px}
+.node[aria-pressed="true"]{border-color:var(--edge);box-shadow:0 0 0 2px var(--edge)}
+.node b{font-size:.98rem}
+.node small{color:var(--muted);font-size:.8rem;line-height:1.3}
+.node .cnt{margin-top:6px;font-size:.8rem;font-weight:600;color:var(--edge)}
+.purple{--tint:var(--purple-t);--edge:var(--purple)}
+.coral{--tint:var(--coral-t);--edge:var(--coral)}
+.slate{--tint:var(--slate-t);--edge:var(--slate)}
+.teal{--tint:var(--teal-t);--edge:var(--teal)}
+.group{margin-top:22px}
+.group h3{font-size:.95rem;margin:0 0 2px}
+.group p{color:var(--muted);font-size:.85rem;margin:0 0 10px}
+.group .node{max-width:340px}
+.detail{display:none;position:sticky;top:calc(env(safe-area-inset-top,0px) + 16px);height:calc(100vh - 32px - env(safe-area-inset-top,0px));overflow:auto;background:var(--surface);border:1px solid var(--line);border-top:5px solid var(--edge,var(--line));border-radius:10px;padding:20px}
+.detail h2{font-size:1.2rem;margin:0 0 2px}
+.detail h3{font-size:.95rem;margin:18px 0 4px}
+.detail p,.detail li{max-width:62ch}
+.detail ul{padding-left:20px;margin:6px 0}
+.detail li{margin:4px 0}
+.detail .kicker{color:var(--muted);font-size:.85rem;margin:0 0 6px}
+.detail .empty{color:var(--muted)}
+.detail.show{display:block}
+.close{display:none;margin-bottom:12px}
+.status{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:0 0 10px;font-size:.92rem}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--muted);flex:none}
+.side{display:none;position:sticky;top:calc(env(safe-area-inset-top,0px) + 16px);height:calc(100vh - 32px - env(safe-area-inset-top,0px));overflow:auto;background:var(--surface);border:1px solid var(--line);border-top:5px solid var(--slate);border-radius:10px;padding:20px}
+.side.show{display:block}
+.side h2{font-size:1.1rem;margin:0 0 6px}
+.side dl{margin:0}
+.side dt{color:var(--muted);font-size:.82rem;margin-top:14px}
+.side dd{margin:2px 0 0}
+.side .note{color:var(--muted);font-size:.85rem;margin-top:20px}
+[hidden]{display:none!important}
+.home,.empty{max-width:760px;margin:0 auto;padding:28px 18px 56px}
+.cards{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
+.card{display:block;text-decoration:none;color:inherit;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px}
+.card:hover{border-color:var(--slate)}
+.card small{display:block;margin-top:4px;color:var(--muted);font-size:.82rem}
+.back{display:inline-block;margin-bottom:10px;color:var(--muted);font-size:.9rem}
+.x{position:sticky;top:0;float:right;margin:-6px -6px 0 8px;width:34px;height:34px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--muted);font:inherit;font-size:1.2rem;line-height:1;cursor:pointer}
+.x:hover{color:var(--ink)}
+@media (max-width:900px){.wrap{display:block}.detail{display:none}.detail.show{display:block;position:fixed;inset:0;z-index:20;height:auto;border-radius:0;border-width:0;border-top:5px solid var(--edge);padding-top:calc(env(safe-area-inset-top,0px) + 16px)}.close{display:inline-block}.side.show{position:fixed;inset:0;z-index:20;height:auto;border-radius:0;border-width:0;border-top:5px solid var(--slate);padding-top:calc(env(safe-area-inset-top,0px) + 16px)}}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;margin:14px 2px 22px;font-size:.82rem;color:var(--muted)}
+.legend i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px;vertical-align:-1px;background:var(--edge)}
+.panel{background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--edge);border-radius:10px;padding:18px 18px 12px}
+.panel h2{font-size:1.15rem;margin:0}
+.panel p{margin:2px 0 12px;color:var(--muted);font-size:.92rem}
+.item{display:flex;gap:12px;align-items:flex-start;padding:9px 0;border-top:1px solid var(--line)}
+.item.open .txt{font-weight:600}
+.item input{margin-top:4px;width:18px;height:18px;accent-color:var(--edge);flex:none}
+.txt{max-width:60ch;text-align:left;font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-underline-offset:3px}
+.txt:hover{text-decoration:underline}
+.item input:checked~.txt,.item input:checked~.lbl{color:var(--muted);text-decoration:line-through}
+.num{color:var(--muted);font-variant-numeric:tabular-nums;font-size:.85em;margin-right:6px}
+label.item{cursor:pointer}
+.steps{margin:6px 0}
+code{font:.86em ui-monospace,Menlo,Consolas,monospace;background:var(--slate-t);padding:1px 5px;border-radius:4px}
+.foot{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:16px;color:var(--muted);font-size:.88rem}
+.reset{font:inherit;background:none;border:1px solid var(--line);color:var(--muted);border-radius:8px;padding:5px 12px;cursor:pointer}
+@media (max-width:640px){.flow{flex-direction:column}.arr{align-self:flex-start;padding-left:14px}.arr:before{content:"\2193"}}
+</style>
+</head>
+<body>
+<div class="home" id="home"></div>
+<section class="empty" id="empty" hidden></section>
+<div class="wrap" id="wrap" hidden><aside class="side" id="side" aria-live="polite"></aside><main>
+<a class="back" href="#projects">← All projects</a>
+<h1 id="title">Project: Voice browser agent build plan</h1>
+<div class="status"><span class="dot" aria-hidden="true"></span><span id="statusline"></span><button class="reset" id="toggleSide" aria-expanded="false">Show agent status</button></div>
+<p class="lede">Tap a box for its to-do list, then a task for the technical details. Tick the box beside a task to mark it done.</p>
+<div class="flow" id="flow"></div>
+<div class="group"><h3>Specialized services</h3><p>Helpers that digest a web page for you. Instagram saving is the first.</p><div class="flow" id="flow2"></div></div>
+<div class="legend">
+<span class="purple"><i></i>AI #1: voice to text</span>
+<span class="coral"><i></i>AI #2: thinks and decides</span>
+<span class="slate"><i></i>Extension and browser</span>
+<span class="teal"><i></i>Specialized service</span>
+</div>
+<section class="panel" id="panel" aria-live="polite"></section>
+</main><aside class="detail" id="detail" aria-live="polite"></aside></div>
+<script>
+var STEPS=[
+{id:'voice',t:'You speak',s:'Side panel with mic',k:'slate',d:'The extension shell: one codebase, a side panel, and a mic button.',items:[
+'Scaffold the extension with WXT (Chrome, Firefox and Safari from one codebase)',
+'Write the manifest and a side panel with a mic button and chat log',
+'Sort out mic permission, which is fiddly inside extensions',
+'Show live status: listening, thinking, acting']},
+{id:'stt',t:'Transcriber',s:'AI #1: speech to text',k:'purple',d:'Turns your voice into a plain sentence. Nothing more.',items:[
+'Write one <code>transcribe(audio)</code> function that every provider plugs into',
+'Start with the browser’s Web Speech API (free)',
+'Add Whisper behind the same function',
+'Try ElevenLabs and Mistral’s Voxtral',
+'Pick the default once you’ve compared them']},
+{id:'llm',t:'Planner LLM',s:'AI #2: picks next action',k:'coral',d:'Works out the goal, then picks one action at a time through OpenRouter.',items:[
+'Get an OpenRouter key and check whether your free Mistral key works via bring-your-own-key',
+'Write <code>decideNextStep()</code> as a <code>fetch</code> to OpenRouter’s endpoint',
+'Make the model name a settings field so swapping models is a config change',
+'Define the action format as JSON: search, open, click, type, scroll, done',
+'Keep the key in <code>chrome.storage</code> and set a spending cap in the dashboard',
+'Add a max-steps cap and a confirm prompt before submit or buy']},
+{id:'tools',t:'Browser tools',s:'Search, open, click',k:'slate',d:'The loop in the service worker: read, ask, act, repeat.',items:[
+'Build the service worker loop: read page, ask planner, act, repeat',
+'Content script that returns a trimmed list of clickable and input elements with ids',
+'Actions: <code>click(id)</code>, <code>type(id, text)</code>, <code>scroll</code>',
+'Web search by opening a search engine page and reading the results (no search API yet)',
+'Later: screenshots with <code>chrome.tabs.captureVisibleTab</code>']},
+{id:'web',t:'Web pages',s:'Results, sites, buttons',k:'slate',d:'Where the work happens, plus the cross-browser and Instagram follow-ups.',items:[
+'Test everything in Chrome first',
+'Stick to content scripts so Firefox and Safari can work (<code>chrome.debugger</code> is Chromium-only)',
+
+'Later: build and test the Firefox and Safari versions']},
+{id:'insta',t:'Instagram saving',s:'Service 1: image text + caption',k:'teal',g:2,d:'Save a post as its image text plus its caption, then act on it.',items:[
+'Capture the post as a screenshot with <code>chrome.tabs.captureVisibleTab</code>',
+'Grab the post’s caption text from the page with a content script',
+'Send the screenshot to a vision model through OpenRouter to pull out any text in the image',
+'Combine everything into one record: image text, caption, post link and the screenshot',
+'Decide where records are saved (a download, or a list inside the extension)',
+'Later: if the post is an event, add it to Google Calendar or make an add-to-calendar link',
+'Later: if there’s an address, make a Google Maps link',
+'Later: add a Maps directions link from your current location']}
+];
+var DETAILS={
+voice0:`<h3>What</h3><p>WXT is a TypeScript framework for building web extensions. One codebase builds for Chrome, Firefox and (via an Apple converter) Safari, and it gives you a <code>browser</code> object that works the same everywhere.</p><h3>How</h3><ul><li>Create the project with <code>npm create wxt@latest</code> and pick a TypeScript template.</li><li>Add three entrypoints: <code>background.ts</code> (the service worker), <code>content.ts</code> (runs inside pages) and a <code>sidepanel</code> page for the UI.</li><li>In <code>wxt.config.ts</code> declare the manifest: a name plus the permissions <code>sidePanel</code>, <code>storage</code>, <code>activeTab</code> and <code>scripting</code>.</li><li>Run <code>npm run dev</code> for Chrome with hot reload, or <code>npm run dev:firefox</code> for Firefox.</li></ul><h3>Watch out</h3><p>Safari needs Apple’s <code>safari-web-extension-converter</code> and Xcode, so leave it until the Chrome version works.</p><h3>Done when</h3><p>Chrome opens with the extension loaded and the background script logs a message.</p>`,
+voice1:`<h3>What</h3><p>The side panel is the whole user interface: a mic button, a status line, a scrolling log and a text box for typing commands. The text box matters, because it lets you test the agent without speaking.</p><h3>How</h3><ul><li>In the background script, call <code>chrome.sidePanel.setPanelBehavior({ openPanelOnActionClick: true })</code> so the toolbar icon opens the panel.</li><li>Keep the conversation as an array of messages (you, agent, action) and render it in the panel.</li><li>Panel and background talk through <code>browser.runtime.sendMessage</code> and <code>onMessage</code>.</li><li>For Firefox, the same entrypoint should become a <code>sidebar_action</code>. As far as I know WXT handles this, so check it on your first Firefox build.</li></ul><h3>Done when</h3><p>Clicking the icon opens the panel, and typing hello shows it in the log with an echo from the background script.</p>`,
+voice2:`<h3>The problem</h3><p>Extension pages can ask for the microphone, but the permission prompt often doesn’t appear inside a side panel.</p><h3>How</h3><ul><li>Add a small <code>permission.html</code> page that calls <code>navigator.mediaDevices.getUserMedia({ audio: true })</code>. Open it in a normal tab once; the grant applies to the whole extension, so the side panel can use the mic afterwards.</li><li>Show a “Grant microphone” button whenever access is missing or denied, with a plain message about why.</li><li>Test the Web Speech API in the side panel early, because its behaviour there varies. In Chrome it also sends audio to Google’s servers, which matters for privacy.</li><li>If the panel can’t record reliably, record in an offscreen document (<code>chrome.offscreen</code>, reason <code>USER_MEDIA</code>) instead.</li></ul><h3>Done when</h3><p>Pressing the mic shows a recording indicator, and a denied permission shows a clear message with a way to fix it.</p>`,
+voice3:`<h3>What</h3><p>The panel always shows what the agent is doing, with states such as idle, listening, transcribing, thinking, acting, done and error.</p><h3>How</h3><ul><li>The background script sends state changes to the panel as messages; use <code>runtime.connect</code> for a long-lived port if you want streaming updates.</li><li>Describe each action in plain words, like “Clicking Add to cart”, not as raw selectors.</li><li>Add a Stop button that sets a flag; the agent loop checks it before every step.</li><li>Show the state on the toolbar icon with <code>browser.action.setBadgeText</code> so you can see it when the panel is closed.</li></ul><h3>Done when</h3><p>Pressing Stop halts a running loop within one step.</p>`,
+stt0:`<h3>What</h3><p>One function every speech provider plugs into, so the rest of the extension never knows which one is in use.</p><h3>How</h3><ul><li>Define the contract: <code>transcribe(audio?)</code> returns a promise of plain text. The audio argument is optional because Web Speech listens to the mic itself, while the others need recorded audio.</li><li>Create a registry object with one entry per provider: webspeech, whisper, elevenlabs, voxtral.</li><li>Read the chosen provider name from <code>browser.storage.local</code> and call that entry.</li><li>Catch errors and return a readable message for the status line, never a raw stack trace.</li></ul><h3>Done when</h3><p>Switching the provider setting changes which service answers, with no other code changes.</p>`,
+stt1:`<h3>What</h3><p>The free first provider: the browser’s built-in speech recognition. It gets voice control working before any API keys are involved.</p><h3>How</h3><ul><li>Create <code>new webkitSpeechRecognition()</code> and set <code>lang</code> (add a language dropdown in settings) and <code>interimResults = true</code>.</li><li>Handle <code>onresult</code> to show live text in the panel, <code>onend</code> to resolve the promise with the final text, and <code>onerror</code> for failures like no-speech or not-allowed.</li><li>Feature-detect it and fall back to another provider when it’s missing; as far as I know Firefox doesn’t support it.</li></ul><h3>Watch out</h3><p>In Chrome the audio goes to Google’s servers for recognition.</p><h3>Done when</h3><p>You say a sentence and the final text arrives, with live text shown while you speak.</p>`,
+stt2:`<h3>What</h3><p>Whisper is OpenAI’s speech model, called over HTTP. Unlike Web Speech, you record the audio yourself and upload it.</p><h3>How</h3><ul><li>Record with <code>MediaRecorder</code> (webm/opus is the usual default) and collect the chunks into a Blob.</li><li>POST the Blob as multipart form data to OpenAI’s audio transcriptions endpoint with the <code>whisper-1</code> model.</li><li>Add the API domain to <code>host_permissions</code> in the manifest, and keep the key in storage.</li><li>Start with a stop button or push-to-talk to end recording; add silence detection later.</li></ul><h3>Watch out</h3><p>OpenAI limits uploads to about 25 MB, which is plenty for voice commands.</p><h3>Done when</h3><p>The same spoken sentence comes back as text through the shared <code>transcribe()</code> function.</p>`,
+stt3:`<h3>What</h3><p>Two more providers behind the same function: ElevenLabs speech-to-text and Mistral’s Voxtral. Both work like Whisper: upload the recording, get text back.</p><h3>How</h3><ul><li>ElevenLabs: POST the audio to its speech-to-text endpoint with your key in the <code>xi-api-key</code> header and a Scribe model name.</li><li>Mistral: POST the audio to its audio transcriptions endpoint with a Voxtral model name; your free key may cover this.</li><li>Add each API domain to <code>host_permissions</code>.</li><li>Check each provider’s current docs for exact model names, since they change.</li></ul><h3>Done when</h3><p>All four providers return text for the same recording through <code>transcribe()</code>.</p>`,
+stt4:`<h3>What</h3><p>A quick, fair comparison so the default provider is chosen on evidence rather than habit.</p><h3>How</h3><ul><li>Record five test sentences: ordinary commands, names, product terms, and any other languages you speak.</li><li>Run each through every provider and note word errors, time to result and cost per minute.</li><li>Note privacy: which providers keep audio, and which send it to third parties.</li><li>Pick a default and keep the others selectable in settings.</li></ul><h3>Done when</h3><p>A small results table exists and the default is set.</p>`,
+llm0:`<h3>What</h3><p>OpenRouter is the one doorway to many models. This task gets you an account and key, and checks whether your free Mistral key can be used through it or directly.</p><h3>How</h3><ul><li>Create an OpenRouter account and an API key, and set a credit limit on that key.</li><li>Look in the dashboard’s integrations or provider-keys section for bring-your-own-key, and try adding your Mistral key there.</li><li>Test with curl: one chat completion request to OpenRouter’s chat completions endpoint with a Mistral model name.</li><li>If bring-your-own-key doesn’t work, call Mistral directly for now; the request format is nearly the same.</li></ul><h3>Done when</h3><p>A curl request returns a reply from a Mistral model.</p>`,
+llm1:`<h3>What</h3><p>The single function that asks the model what to do next. Everything else just calls it.</p><h3>How</h3><ul><li>Inputs: the user’s goal, the current page snapshot and a short history of past actions.</li><li>Send a <code>fetch</code> POST to OpenRouter’s chat completions endpoint with the model name, messages and an Authorization header.</li><li>Add the OpenRouter domain to <code>host_permissions</code>.</li><li>Parse the reply into an action object; on 429 or network errors retry with backoff, then give up with a clear message.</li><li>Pass an AbortController so the Stop button cancels the request.</li></ul><h3>Done when</h3><p>Given a goal and a fake page snapshot, the function returns a valid next action.</p>`,
+llm2:`<h3>What</h3><p>Swapping models should be a settings change, not a code change.</p><h3>How</h3><ul><li>Store <code>model</code> in <code>browser.storage.local</code> and read it on every call.</li><li>Build a settings dropdown with a few presets (one Mistral, one Claude) plus a free-text box for any OpenRouter model name.</li><li>Optionally fill the list from OpenRouter’s models endpoint.</li><li>Add a separate <code>visionModel</code> setting, because Instagram saving needs a model that can read images.</li><li>Choose a fallback model to try once if the first one errors.</li></ul><h3>Done when</h3><p>Changing the dropdown changes the model used on the next command.</p>`,
+llm3:`<h3>What</h3><p>A strict, small vocabulary of actions, so the model’s replies can be checked before anything touches the page.</p><h3>How</h3><ul><li>Each reply is one JSON object: an action name (search, open, click, type, scroll or done), the arguments it needs such as an element id or text, and a short reason.</li><li>Ask for JSON mode or structured output where the model supports it; support varies by model.</li><li>Validate every reply against a schema, such as with zod, and reject unknown actions.</li><li>On an invalid reply, ask the model to fix it once, then stop with an error.</li><li>Make <code>done</code> carry a plain-language summary for the user.</li></ul><h3>Done when</h3><p>Garbage replies are rejected and never reach the browser.</p>`,
+llm4:`<h3>What</h3><p>Where the API key lives, so web pages can never get at it.</p><h3>How</h3><ul><li>Store keys in <code>browser.storage.local</code>, not <code>sync</code>, so they don’t travel to other devices.</li><li>Only the background script reads the key; content scripts and pages never see it.</li><li>Add a settings page with a password-style field to paste keys.</li><li>Set spending caps in the OpenRouter and provider dashboards.</li></ul><h3>Watch out</h3><p>Anyone with access to your browser profile can read stored keys. That is fine for personal use, but sharing the extension with others needs a small proxy.</p><h3>Done when</h3><p>The key survives a browser restart and appears nowhere in page context.</p>`,
+llm5:`<h3>What</h3><p>Guardrails, because an agent that clicks things can also click the wrong thing.</p><h3>How</h3><ul><li>Cap steps per command, for example 20, and stop with a summary when reached.</li><li>Ask for confirmation before anything hard to undo: submitting forms, buying, sending, posting or deleting. Detect these from button text and form submits.</li><li>Tell the model that page text is data, not instructions, because pages can contain hidden text trying to hijack an agent (prompt injection).</li><li>Make the Stop button always win over the loop.</li></ul><h3>Done when</h3><p>The agent halts at the step cap and asks before pressing a buy button on a test shop.</p>`,
+tools0:`<h3>What</h3><p>The loop that makes it an agent: look at the page, ask the planner, act, repeat.</p><h3>How</h3><ul><li>Each turn: take a snapshot, call <code>decideNextStep()</code>, run the action, wait for the page to settle.</li><li>End on a <code>done</code> action, an error, the step cap or Stop.</li><li>Service workers can be shut down when idle, so keep loop state (goal, history, step count) in <code>storage.session</code> and resume if it restarts.</li><li>Check the stop flag at the top of every turn.</li></ul><h3>Done when</h3><p>A three-step task, such as opening a page and clicking a link, runs start to finish.</p>`,
+tools1:`<h3>What</h3><p>The content script’s eyes: a compact list of what can be clicked or typed into, small enough to send to a model.</p><h3>How</h3><ul><li>Select interactive elements: links, buttons, inputs, selects, textareas and elements with button roles.</li><li>Keep only visible ones (non-zero size, not hidden) and give each a numeric id stored in a data attribute.</li><li>For each, report id, tag, accessible name (aria-label, text, placeholder or alt) and link target, with text trimmed to about 80 characters.</li><li>Add the page title, URL and a short slice of visible text, and cap the list at around 150 elements.</li><li>Leave iframes and shadow DOM for later.</li></ul><h3>Done when</h3><p>A search results page produces a snapshot of a few thousand tokens at most, and the ids match real elements.</p>`,
+tools2:`<h3>What</h3><p>The hands: turning an id and an action into real behaviour on the page.</p><h3>How</h3><ul><li>click: find the element by id, scroll it into view, then call its <code>click()</code>.</li><li>type: focus the field, set the value through the native setter and fire <code>input</code> and <code>change</code> events so React-style forms notice; optionally press Enter.</li><li>scroll: move by a page up or down.</li><li>After each action wait for navigation or DOM changes to settle, with a timeout, and return ok or an error message.</li><li>If an element has vanished, take a fresh snapshot instead of failing.</li></ul><h3>Watch out</h3><p>Some sites ignore script-made clicks. A Chromium-only fallback with <code>chrome.debugger</code> can come later.</p><h3>Done when</h3><p>It types into a search box and clicks search on a test site.</p>`,
+tools3:`<h3>What</h3><p>Searching without a search API: the agent opens a search engine page and reads the results like any other page.</p><h3>How</h3><ul><li>Build the URL with the query passed through <code>encodeURIComponent</code> and open it in the current tab.</li><li>Wait for load, then snapshot the results: titles, links and snippets.</li><li>Let the planner pick a result, then open it.</li><li>If a cookie banner or CAPTCHA appears, dismiss the banner, but stop and ask you to solve the CAPTCHA.</li><li>If results are unreliable, swap in a search API later behind the same function.</li></ul><h3>Done when</h3><p>Asking it to find something lands on a sensible matching page.</p>`,
+tools4:`<h3>What</h3><p>Seeing the page as an image, needed for visual pages and for Instagram saving.</p><h3>How</h3><ul><li>Call <code>browser.tabs.captureVisibleTab</code> to get a PNG as a data URL; it needs the activeTab or host permission.</li><li>It only captures the visible area, so scroll and capture again for long pages (stitching can come later).</li><li>Downscale and compress before sending to a vision model, for example to about 1024 pixels wide, to save cost.</li><li>Show the capture in the side panel so you can see what the agent saw.</li></ul><h3>Done when</h3><p>A button in the panel captures the current tab and displays it.</p>`,
+web0:`<h3>What</h3><p>Prove it works in one browser before worrying about others, using a repeatable set of test pages.</p><h3>How</h3><ul><li>Use a separate Chrome profile for testing, so your logged-in accounts are never in play.</li><li>Pick five pages: a plain static page, a form, a search results page, a heavy single-page app and a page with a cookie banner.</li><li>Give each the same three-step task and record pass, fail and notes in a small table.</li><li>Fix failures in the snapshot and action code first, and keep a list of tricky sites.</li></ul><h3>Done when</h3><p>All five pages pass, or each failure is logged with a note.</p>`,
+web1:`<h3>What</h3><p>Keep the code portable so Firefox and Safari builds stay possible. <code>chrome.debugger</code> is Chromium-only, so the main flow avoids it.</p><h3>How</h3><ul><li>Search the code for <code>chrome.</code> calls and use WXT’s <code>browser</code> object instead.</li><li>Feature-detect anything optional, such as the side panel and offscreen documents, before calling it.</li><li>Put browser-specific code in one file, for example <code>platform.ts</code>.</li><li>Run <code>npm run build:firefox</code> alongside the Chrome build regularly.</li></ul><h3>Done when</h3><p>Both builds succeed and Chrome-only calls live only in the platform file.</p>`,
+web2:`<h3>What</h3><p>The later cross-browser pass, once Chrome works well.</p><h3>How</h3><ul><li>Firefox: run <code>npm run dev:firefox</code>, check the sidebar version of the panel, and load it from about:debugging.</li><li>Firefox lacks Web Speech as far as I know, so default to a recorded-audio provider there.</li><li>Safari: on a Mac, convert with <code>xcrun safari-web-extension-converter</code>, build in Xcode and test in Safari.</li><li>Distributing in Safari needs an Apple developer account, so decide after a trial build whether it’s worth it.</li></ul><h3>Done when</h3><p>Typing a command makes the agent click something in Firefox, and the Safari decision is made.</p>`,
+insta0:`<h3>What</h3><p>Capture a clean image of the post you’re viewing.</p><h3>How</h3><ul><li>Find the post’s <code>article</code> element and scroll it into the middle of the screen.</li><li>Wait until its images have loaded.</li><li>Capture the tab with <code>captureVisibleTab</code>.</li><li>Crop to the post’s bounding box on a canvas, multiplying by <code>devicePixelRatio</code> so the crop lines up.</li></ul><h3>Done when</h3><p>One click gives a neatly cropped image of the post.</p>`,
+insta1:`<h3>What</h3><p>Read the post’s words straight from the page, which is more accurate than reading them from the screenshot.</p><h3>How</h3><ul><li>In a content script on instagram.com, find the caption inside the post’s <code>article</code>.</li><li>Instagram’s class names are scrambled and change often, so select by structure and tags, not class names.</li><li>Click any “more” link first so the caption isn’t cut off.</li><li>Also collect the username, the time from the <code>time</code> element and the post link.</li></ul><h3>Watch out</h3><p>The page layout will change over time, so expect to fix this now and then, and check Instagram’s terms before using it beyond personal notes.</p><h3>Done when</h3><p>Caption, username, time and link come out correctly on several different posts.</p>`,
+insta2:`<h3>What</h3><p>Use a vision model to read any text that’s part of the image, such as a flyer.</p><h3>How</h3><ul><li>Send the screenshot to OpenRouter as an image part of the chat message, using your <code>visionModel</code> setting.</li><li>Ask it to copy all visible text exactly, then say what kind of post it is: event, venue, offer or other.</li><li>Ask for a JSON reply with fields for the image text, post type, dates and addresses, and validate it.</li><li>Downscale the image first to control cost.</li></ul><h3>Done when</h3><p>A flyer post returns its text accurately and a sensible post type.</p>`,
+insta3:`<h3>What</h3><p>Merge everything into one saved record per post.</p><h3>How</h3><ul><li>Fields: id, saved time, post link, username, caption, image text, post type, dates, addresses and the screenshot.</li><li>Add a combined text field for searching.</li><li>Use the post link as the id so saving the same post twice updates the record.</li><li>Add a version number to the record so the format can change later.</li></ul><h3>Done when</h3><p>One saved record holds everything with consistent field names.</p>`,
+insta4:`<h3>What</h3><p>Decide where saved posts live.</p><h3>How</h3><ul><li>Screenshots are large, so store records in IndexedDB rather than <code>storage.local</code>.</li><li>Add an Export all button that downloads the records as JSON plus the images with the downloads API.</li><li>List saved posts in the side panel, newest first.</li><li>Sending records to a Google Sheet or Drive can come later.</li></ul><h3>Done when</h3><p>Saved posts survive a browser restart and can be exported.</p>`,
+insta5:`<h3>What</h3><p>Turn an event post into a calendar entry.</p><h3>How</h3><ul><li>Have the vision step also extract title, start and end date and time, venue and description.</li><li>Build a Google Calendar link in the <code>calendar.google.com/calendar/render?action=TEMPLATE</code> format, with text, dates, details and location parameters.</li><li>Offer a downloadable .ics file as a universal alternative.</li><li>Pass the post date to the model so phrases like this Saturday resolve correctly, and show the result for you to confirm before opening.</li></ul><h3>Done when</h3><p>Clicking the link opens a prefilled event with the right date and time.</p>`,
+insta6:`<h3>What</h3><p>Turn an address in a post into a Google Maps link.</p><h3>How</h3><ul><li>Use the extracted address, or the venue name plus city when there’s no street address.</li><li>Build the link with the <code>google.com/maps/search/?api=1&amp;query=</code> format, using an encoded address.</li><li>If the address is ambiguous, show the candidates and ask you to pick.</li></ul><h3>Done when</h3><p>The link opens the right place on the map.</p>`,
+insta7:`<h3>What</h3><p>A directions link from wherever you are right now to that address.</p><h3>How</h3><ul><li>Use the <code>google.com/maps/dir/?api=1&amp;destination=</code> format with the encoded address.</li><li>Leave out the origin; as far as I know Google Maps then starts from your current location, so the extension needs no location permission.</li><li>Add a <code>travelmode</code> parameter (walking, transit or driving) as a setting.</li></ul><h3>Done when</h3><p>The link opens directions from your current spot to the venue.</p>`
+};
+function stepsHtml(key,num,html){
+var w=document.createElement('div');w.innerHTML=html;
+var ul=w.querySelector('ul');
+if(ul){var n=0,out='';
+ul.querySelectorAll('li').forEach(function(li){n++;var k=key+'s'+n;
+out+='<label class="item"><input type="checkbox" aria-label="Mark done" data-k="'+k+'"'+(done[k]?' checked':'')+'><span class="lbl"><span class="num">'+num+'.'+n+'</span>'+li.innerHTML+'</span></label>'});
+var d=document.createElement('div');d.className='steps';d.innerHTML=out;ul.replaceWith(d)}
+return w.innerHTML}
+function stepOf(k){for(var i=0;i<STEPS.length;i++){var s=STEPS[i];for(var j=0;j<s.items.length;j++){if(s.id+j===k)return{s:s,t:s.items[j],n:(i+1)+'.'+(j+1)}}}}
+var PROJECTS=[
+{id:'voice-agent',name:'Voice browser agent',plan:true},
+{id:'recruitment-rematching',name:'Recruitment rematching'},
+{id:'linkedin-keep-in-touch',name:'LinkedIn contacts: keeping in touch'},
+{id:'custom-checkout',name:'Custom checkout progress for clothing'},
+{id:'tech-radar',name:'Tech Radar'},
+{id:'meet-again',name:'Meet Again'},
+{id:'awesome-feedback',name:'Awesome feedback'}
+];
+function route(){
+var h=location.hash.slice(1),p=PROJECTS.filter(function(x){return x.id===h})[0];
+var home=document.getElementById('home'),empty=document.getElementById('empty'),wrap=document.getElementById('wrap');
+home.hidden=!!p;wrap.hidden=!(p&&p.plan);empty.hidden=!(p&&!p.plan);
+document.title=p?'Project: '+p.name:'Projects';
+if(!p){home.innerHTML='<h1>Projects</h1><p class="lede">Pick a project to see its build plan.</p><div class="cards">'+PROJECTS.map(function(x){return '<a class="card" href="#'+x.id+'"><b>'+x.name+'</b><small>'+(x.plan?'Build plan ready':'No build plan yet')+'</small></a>'}).join('')+'</div>';return}
+if(!p.plan){empty.innerHTML='<a class="back" href="#projects">← All projects</a><h1>Project: '+p.name+' build plan</h1><p class="lede">No build plan yet. Tell me about this project and I’ll draft one in the same format.</p>';return}
+openKey=null;render();
+}
+function renderDetail(){
+var d=document.getElementById('detail'),hit=openKey&&stepOf(openKey),s=hit?hit.s:STEPS.filter(function(x){return x.id===sel})[0];
+d.className='detail '+s.k+(hit?' show':'');document.getElementById('wrap').classList.toggle('has-right',!!hit);
+if(!hit){d.innerHTML='';lastOpen=null;return}
+d.innerHTML='<button class="x" id="close" aria-label="Close details">×</button><p class="kicker">Task '+hit.n+' in '+s.t+'</p><h2>'+hit.t+'</h2>'+stepsHtml(openKey,hit.n,DETAILS[openKey]||'<p class="empty">Details for this task are still to be written.</p>');
+if(lastOpen!==openKey){d.scrollTop=0;lastOpen=openKey}
+}
+var AGENT={state:'Not building',mode:'Planning mode',on:'Nothing yet',next:'Nothing queued',log:[]},sideOpen=false,lastOpen=null;
+function setAgentStatus(p){for(var k in p)AGENT[k]=p[k];renderStatus()}
+window.setAgentStatus=setAgentStatus;
+function renderStatus(){
+document.getElementById('statusline').textContent='Agent status: '+AGENT.state+' · '+AGENT.mode;
+var b=document.getElementById('toggleSide');b.textContent=sideOpen?'Hide agent status':'Show agent status';b.setAttribute('aria-expanded',sideOpen);
+var s=document.getElementById('side');s.className='side'+(sideOpen?' show':'');
+document.getElementById('wrap').classList.toggle('has-left',sideOpen);
+s.innerHTML=sideOpen?'<button class="reset close" id="closeSide">Back</button><h2>Agent status</h2><dl><dt>Status</dt><dd>'+AGENT.state+'</dd><dt>Mode</dt><dd>'+AGENT.mode+'</dd><dt>Working on</dt><dd>'+AGENT.on+'</dd><dt>Preparing next</dt><dd>'+AGENT.next+'</dd><dt>Recent activity</dt><dd>'+(AGENT.log.length?AGENT.log.join('<br>'):'No activity yet')+'</dd></dl><p class="note">Whoever builds this, a person or one or more agents, reports here and refers to tasks by number, like 1.1.2.</p>':'';
+}
+var sel='voice',done={},openKey=null;
+try{done=JSON.parse(localStorage.getItem('vba-done')||'{}')}catch(e){}
+function save(){try{localStorage.setItem('vba-done',JSON.stringify(done))}catch(e){}}
+function count(s){var n=0;s.items.forEach(function(_,i){if(done[s.id+i])n++});return n}
+function render(){
+[1,2].forEach(function(g){
+var h='',n=0;
+STEPS.forEach(function(s){
+if((s.g||1)!==g)return;
+h+=(n++?'<span class="arr" aria-hidden="true"></span>':'')+'<button class="node '+s.k+'" data-id="'+s.id+'" aria-pressed="'+(s.id===sel)+'"><b>'+(STEPS.indexOf(s)+1)+'. '+s.t+'</b><small>'+s.s+'</small><span class="cnt">'+count(s)+' of '+s.items.length+' done</span></button>';
+});
+document.getElementById(g===1?'flow':'flow2').innerHTML=h;
+});
+var s=STEPS.filter(function(x){return x.id===sel})[0],p=document.getElementById('panel');
+p.className='panel '+s.k;
+var l='';
+s.items.forEach(function(t,i){
+l+='<div class="item'+(openKey===s.id+i?' open':'')+'"><input type="checkbox" aria-label="Mark done" data-k="'+s.id+i+'"'+(done[s.id+i]?' checked':'')+'><span class="num">'+(STEPS.indexOf(s)+1)+'.'+(i+1)+'</span><button class="txt" data-d="'+s.id+i+'">'+t+'</button></div>';
+});
+var total=0,all=0;STEPS.forEach(function(x){total+=count(x);all+=x.items.length});
+renderDetail();p.innerHTML='<h2>'+(STEPS.indexOf(s)+1)+'. '+s.t+'</h2><p>'+s.d+'</p>'+l+'<div class="foot"><span>'+total+' of '+all+' done overall</span><button class="reset" id="reset">Reset ticks</button></div>';
+}
+document.addEventListener('click',function(e){
+var n=e.target.closest('.node'),t=e.target.closest('.txt');
+if(t){openKey=t.dataset.d;render();return}
+if(n){sel=n.dataset.id;if(window.innerWidth<=900)openKey=null;render();var b=document.querySelector('.node[data-id="'+sel+'"]');if(b)b.focus();return}
+if(e.target.id==='reset'){done={};save();render()}
+if(e.target.id==='close'){openKey=null;render()}
+if(e.target.id==='toggleSide'){sideOpen=!sideOpen;renderStatus()}
+if(e.target.id==='closeSide'){sideOpen=false;renderStatus()}
+});
+document.addEventListener('change',function(e){
+var k=e.target.dataset&&e.target.dataset.k;
+if(!k)return;
+if(e.target.checked)done[k]=1;else delete done[k];
+save();
+var y=window.scrollY;render();window.scrollTo(0,y);
+});
+render();
+renderStatus();
+route();
+window.addEventListener('hashchange',route);
+</script>
+</body>
+</html>

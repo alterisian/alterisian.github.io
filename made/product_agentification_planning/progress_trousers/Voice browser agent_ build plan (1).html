@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Voice browser agent: build plan</title>
+<style>
+:root{--bg:#f2f4f7;--surface:#fff;--ink:#16202b;--muted:#5b6775;--line:#d5dbe3;--purple:#5b4bc4;--purple-t:#ebe8fa;--coral:#c8452c;--coral-t:#fbe9e4;--slate:#4d5a69;--slate-t:#e6eaef;--teal:#1f7a6d;--teal-t:#e0f2ef;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#11161c;--surface:#1a212a;--ink:#e8edf2;--muted:#98a4b3;--line:#2c3642;--purple:#a99cf5;--purple-t:#2a2547;--coral:#f2937e;--coral-t:#3d2620;--slate:#a9b5c3;--slate-t:#242c36;--teal:#6fd0c0;--teal-t:#1c3430;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#11161c;--surface:#1a212a;--ink:#e8edf2;--muted:#98a4b3;--line:#2c3642;--purple:#a99cf5;--purple-t:#2a2547;--coral:#f2937e;--coral-t:#3d2620;--slate:#a9b5c3;--slate-t:#242c36;--teal:#6fd0c0;--teal-t:#1c3430;color-scheme:dark}
+*,*:before,*:after{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Avenir Next","Segoe UI",system-ui,sans-serif}
+.wrap{max-width:1180px;margin:0 auto;padding:28px 18px 56px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:28px;align-items:start}
+main{min-width:0}
+h1{font-size:1.5rem;line-height:1.25;margin:0 0 6px;letter-spacing:-.01em}
+.lede{color:var(--muted);margin:0 0 24px}
+.flow{display:flex;flex-wrap:wrap;align-items:stretch;gap:8px}
+.arr{align-self:center;color:var(--muted);font-size:1.1rem}
+.arr:before{content:"\2192"}
+.node{flex:1 1 120px;text-align:left;font:inherit;color:var(--ink);background:var(--tint);border:1.5px solid transparent;border-radius:10px;padding:12px 12px 10px;cursor:pointer;display:flex;flex-direction:column;gap:2px}
+.node:hover{border-color:var(--edge)}
+.node:focus-visible,.reset:focus-visible,.item input:focus-visible,.txt:focus-visible,.close:focus-visible{outline:3px solid var(--edge);outline-offset:2px}
+.node[aria-pressed="true"]{border-color:var(--edge);box-shadow:0 0 0 2px var(--edge)}
+.node b{font-size:.98rem}
+.node small{color:var(--muted);font-size:.8rem;line-height:1.3}
+.node .cnt{margin-top:6px;font-size:.8rem;font-weight:600;color:var(--edge)}
+.purple{--tint:var(--purple-t);--edge:var(--purple)}
+.coral{--tint:var(--coral-t);--edge:var(--coral)}
+.slate{--tint:var(--slate-t);--edge:var(--slate)}
+.teal{--tint:var(--teal-t);--edge:var(--teal)}
+.group{margin-top:22px}
+.group h3{font-size:.95rem;margin:0 0 2px}
+.group p{color:var(--muted);font-size:.85rem;margin:0 0 10px}
+.group .node{max-width:340px}
+.detail{position:sticky;top:calc(env(safe-area-inset-top,0px) + 16px);height:calc(100vh - 32px - env(safe-area-inset-top,0px));overflow:auto;background:var(--surface);border:1px solid var(--line);border-top:5px solid var(--edge,var(--line));border-radius:10px;padding:20px}
+.detail h2{font-size:1.2rem;margin:0 0 2px}
+.detail h3{font-size:.95rem;margin:18px 0 4px}
+.detail p,.detail li{max-width:62ch}
+.detail ul{padding-left:20px;margin:6px 0}
+.detail li{margin:4px 0}
+.detail .kicker{color:var(--muted);font-size:.85rem;margin:0 0 6px}
+.detail .empty{color:var(--muted)}
+.close{display:none;margin-bottom:12px}
+@media (max-width:900px){.wrap{display:block}.detail{display:none}.detail.show{display:block;position:fixed;inset:0;z-index:20;height:auto;border-radius:0;border-width:0;border-top:5px solid var(--edge);padding-top:calc(env(safe-area-inset-top,0px) + 16px)}.close{display:inline-block}}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;margin:14px 2px 22px;font-size:.82rem;color:var(--muted)}
+.legend i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px;vertical-align:-1px;background:var(--edge)}
+.panel{background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--edge);border-radius:10px;padding:18px 18px 12px}
+.panel h2{font-size:1.15rem;margin:0}
+.panel p{margin:2px 0 12px;color:var(--muted);font-size:.92rem}
+.item{display:flex;gap:12px;align-items:flex-start;padding:9px 0;border-top:1px solid var(--line)}
+.item.open .txt{font-weight:600}
+.item input{margin-top:4px;width:18px;height:18px;accent-color:var(--edge);flex:none}
+.txt{max-width:60ch;text-align:left;font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-underline-offset:3px}
+.txt:hover{text-decoration:underline}
+.item input:checked+.txt{color:var(--muted);text-decoration:line-through}
+code{font:.86em ui-monospace,Menlo,Consolas,monospace;background:var(--slate-t);padding:1px 5px;border-radius:4px}
+.foot{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:16px;color:var(--muted);font-size:.88rem}
+.reset{font:inherit;background:none;border:1px solid var(--line);color:var(--muted);border-radius:8px;padding:5px 12px;cursor:pointer}
+@media (max-width:640px){.flow{flex-direction:column}.arr{align-self:flex-start;padding-left:14px}.arr:before{content:"\2193"}}
+</style>
+</head>
+<body>
+<div class="wrap"><main>
+<h1>Voice browser agent: build plan</h1>
+<p class="lede">Tap a box for its to-do list, then a task for the technical details. Tick the box beside a task to mark it done.</p>
+<div class="flow" id="flow"></div>
+<div class="group"><h3>Specialized services</h3><p>Helpers that digest a web page for you. Instagram saving is the first.</p><div class="flow" id="flow2"></div></div>
+<div class="legend">
+<span class="purple"><i></i>AI #1: voice to text</span>
+<span class="coral"><i></i>AI #2: thinks and decides</span>
+<span class="slate"><i></i>Extension and browser</span>
+<span class="teal"><i></i>Specialized service</span>
+</div>
+<section class="panel" id="panel" aria-live="polite"></section>
+</main><aside class="detail" id="detail" aria-live="polite"></aside></div>
+<script>
+var STEPS=[
+{id:'voice',t:'You speak',s:'Side panel with mic',k:'slate',d:'The extension shell: one codebase, a side panel, and a mic button.',items:[
+'Scaffold the extension with WXT (Chrome, Firefox and Safari from one codebase)',
+'Write the manifest and a side panel with a mic button and chat log',
+'Sort out mic permission, which is fiddly inside extensions',
+'Show live status: listening, thinking, acting']},
+{id:'stt',t:'Transcriber',s:'AI #1: speech to text',k:'purple',d:'Turns your voice into a plain sentence. Nothing more.',items:[
+'Write one <code>transcribe(audio)</code> function that every provider plugs into',
+'Start with the browser’s Web Speech API (free)',
+'Add Whisper behind the same function',
+'Try ElevenLabs and Mistral’s Voxtral',
+'Pick the default once you’ve compared them']},
+{id:'llm',t:'Planner LLM',s:'AI #2: picks next action',k:'coral',d:'Works out the goal, then picks one action at a time through OpenRouter.',items:[
+'Get an OpenRouter key and check whether your free Mistral key works via bring-your-own-key',
+'Write <code>decideNextStep()</code> as a <code>fetch</code> to OpenRouter’s endpoint',
+'Make the model name a settings field so swapping models is a config change',
+'Define the action format as JSON: search, open, click, type, scroll, done',
+'Keep the key in <code>chrome.storage</code> and set a spending cap in the dashboard',
+'Add a max-steps cap and a confirm prompt before submit or buy']},
+{id:'tools',t:'Browser tools',s:'Search, open, click',k:'slate',d:'The loop in the service worker: read, ask, act, repeat.',items:[
+'Build the service worker loop: read page, ask planner, act, repeat',
+'Content script that returns a trimmed list of clickable and input elements with ids',
+'Actions: <code>click(id)</code>, <code>type(id, text)</code>, <code>scroll</code>',
+'Web search by opening a search engine page and reading the results (no search API yet)',
+'Later: screenshots with <code>chrome.tabs.captureVisibleTab</code>']},
+{id:'web',t:'Web pages',s:'Results, sites, buttons',k:'slate',d:'Where the work happens, plus the cross-browser and Instagram follow-ups.',items:[
+'Test everything in Chrome first',
+'Stick to content scripts so Firefox and Safari can work (<code>chrome.debugger</code> is Chromium-only)',
+
+'Later: build and test the Firefox and Safari versions']},
+{id:'insta',t:'Instagram saving',s:'Service 1: image text + caption',k:'teal',g:2,d:'Save a post as its image text plus its caption, then act on it.',items:[
+'Capture the post as a screenshot with <code>chrome.tabs.captureVisibleTab</code>',
+'Grab the post’s caption text from the page with a content script',
+'Send the screenshot to a vision model through OpenRouter to pull out any text in the image',
+'Combine everything into one record: image text, caption, post link and the screenshot',
+'Decide where records are saved (a download, or a list inside the extension)',
+'Later: if the post is an event, add it to Google Calendar or make an add-to-calendar link',
+'Later: if there’s an address, make a Google Maps link',
+'Later: add a Maps directions link from your current location (needs location permission)']}
+];
+var DETAILS={
+voice0:`<h3>What</h3><p>WXT is a TypeScript framework for building web extensions. One codebase builds for Chrome, Firefox and (via an Apple converter) Safari, and it gives you a <code>browser</code> object that works the same everywhere.</p><h3>How</h3><ul><li>Create the project with <code>npm create wxt@latest</code> and pick a TypeScript template.</li><li>Add three entrypoints: <code>background.ts</code> (the service worker), <code>content.ts</code> (runs inside pages) and a <code>sidepanel</code> page for the UI.</li><li>In <code>wxt.config.ts</code> declare the manifest: a name plus the permissions <code>sidePanel</code>, <code>storage</code>, <code>activeTab</code> and <code>scripting</code>.</li><li>Run <code>npm run dev</code> for Chrome with hot reload, or <code>npm run dev:firefox</code> for Firefox.</li></ul><h3>Watch out</h3><p>Safari needs Apple’s <code>safari-web-extension-converter</code> and Xcode, so leave it until the Chrome version works.</p><h3>Done when</h3><p>Chrome opens with the extension loaded and the background script logs a message.</p>`,
+voice1:`<h3>What</h3><p>The side panel is the whole user interface: a mic button, a status line, a scrolling log and a text box for typing commands. The text box matters, because it lets you test the agent without speaking.</p><h3>How</h3><ul><li>In the background script, call <code>chrome.sidePanel.setPanelBehavior({ openPanelOnActionClick: true })</code> so the toolbar icon opens the panel.</li><li>Keep the conversation as an array of messages (you, agent, action) and render it in the panel.</li><li>Panel and background talk through <code>browser.runtime.sendMessage</code> and <code>onMessage</code>.</li><li>For Firefox, the same entrypoint should become a <code>sidebar_action</code>. As far as I know WXT handles this, so check it on your first Firefox build.</li></ul><h3>Done when</h3><p>Clicking the icon opens the panel, and typing hello shows it in the log with an echo from the background script.</p>`,
+voice2:`<h3>The problem</h3><p>Extension pages can ask for the microphone, but the permission prompt often doesn’t appear inside a side panel.</p><h3>How</h3><ul><li>Add a small <code>permission.html</code> page that calls <code>navigator.mediaDevices.getUserMedia({ audio: true })</code>. Open it in a normal tab once; the grant applies to the whole extension, so the side panel can use the mic afterwards.</li><li>Show a “Grant microphone” button whenever access is missing or denied, with a plain message about why.</li><li>Test the Web Speech API in the side panel early, because its behaviour there varies. In Chrome it also sends audio to Google’s servers, which matters for privacy.</li><li>If the panel can’t record reliably, record in an offscreen document (<code>chrome.offscreen</code>, reason <code>USER_MEDIA</code>) instead.</li></ul><h3>Done when</h3><p>Pressing the mic shows a recording indicator, and a denied permission shows a clear message with a way to fix it.</p>`,
+voice3:`<h3>What</h3><p>The panel always shows what the agent is doing, with states such as idle, listening, transcribing, thinking, acting, done and error.</p><h3>How</h3><ul><li>The background script sends state changes to the panel as messages; use <code>runtime.connect</code> for a long-lived port if you want streaming updates.</li><li>Describe each action in plain words, like “Clicking Add to cart”, not as raw selectors.</li><li>Add a Stop button that sets a flag; the agent loop checks it before every step.</li><li>Show the state on the toolbar icon with <code>browser.action.setBadgeText</code> so you can see it when the panel is closed.</li></ul><h3>Done when</h3><p>Pressing Stop halts a running loop within one step.</p>`
+};
+function stepOf(k){for(var i=0;i<STEPS.length;i++){var s=STEPS[i];for(var j=0;j<s.items.length;j++){if(s.id+j===k)return{s:s,t:s.items[j]}}}}
+function renderDetail(){
+var d=document.getElementById('detail'),hit=openKey&&stepOf(openKey),s=hit?hit.s:STEPS.filter(function(x){return x.id===sel})[0];
+d.className='detail '+s.k+(hit?' show':'');
+if(!hit){d.innerHTML='<p class="empty">Click a task in the to-do list to see its technical details here.</p>';return}
+d.innerHTML='<button class="reset close" id="close">Back</button><h2>'+hit.t+'</h2><p class="kicker">'+s.t+'</p>'+(DETAILS[openKey]||'<p class="empty">Details for this task are still to be written.</p>');
+d.scrollTop=0;
+}
+var sel='voice',done={},openKey=null;
+try{done=JSON.parse(localStorage.getItem('vba-done')||'{}')}catch(e){}
+function save(){try{localStorage.setItem('vba-done',JSON.stringify(done))}catch(e){}}
+function count(s){var n=0;s.items.forEach(function(_,i){if(done[s.id+i])n++});return n}
+function render(){
+[1,2].forEach(function(g){
+var h='',n=0;
+STEPS.forEach(function(s){
+if((s.g||1)!==g)return;
+h+=(n++?'<span class="arr" aria-hidden="true"></span>':'')+'<button class="node '+s.k+'" data-id="'+s.id+'" aria-pressed="'+(s.id===sel)+'"><b>'+s.t+'</b><small>'+s.s+'</small><span class="cnt">'+count(s)+' of '+s.items.length+' done</span></button>';
+});
+document.getElementById(g===1?'flow':'flow2').innerHTML=h;
+});
+var s=STEPS.filter(function(x){return x.id===sel})[0],p=document.getElementById('panel');
+p.className='panel '+s.k;
+var l='';
+s.items.forEach(function(t,i){
+l+='<div class="item'+(openKey===s.id+i?' open':'')+'"><input type="checkbox" aria-label="Mark done" data-k="'+s.id+i+'"'+(done[s.id+i]?' checked':'')+'><button class="txt" data-d="'+s.id+i+'">'+t+'</button></div>';
+});
+var total=0,all=0;STEPS.forEach(function(x){total+=count(x);all+=x.items.length});
+renderDetail();p.innerHTML='<h2>'+s.t+'</h2><p>'+s.d+'</p>'+l+'<div class="foot"><span>'+total+' of '+all+' done overall</span><button class="reset" id="reset">Reset ticks</button></div>';
+}
+document.addEventListener('click',function(e){
+var n=e.target.closest('.node'),t=e.target.closest('.txt');
+if(t){openKey=t.dataset.d;render();return}
+if(n){sel=n.dataset.id;openKey=null;render();var b=document.querySelector('.node[data-id="'+sel+'"]');if(b)b.focus();return}
+if(e.target.id==='reset'){done={};save();render()}
+if(e.target.id==='close'){openKey=null;render()}
+});
+document.addEventListener('change',function(e){
+var k=e.target.dataset&&e.target.dataset.k;
+if(!k)return;
+if(e.target.checked)done[k]=1;else delete done[k];
+save();
+var y=window.scrollY;render();window.scrollTo(0,y);
+});
+render();
+</script>
+</body>
+</html>

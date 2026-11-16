@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Voice browser agent: build plan</title>
+<style>
+:root{--bg:#f2f4f7;--surface:#fff;--ink:#16202b;--muted:#5b6775;--line:#d5dbe3;--purple:#5b4bc4;--purple-t:#ebe8fa;--coral:#c8452c;--coral-t:#fbe9e4;--slate:#4d5a69;--slate-t:#e6eaef;--teal:#1f7a6d;--teal-t:#e0f2ef;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#11161c;--surface:#1a212a;--ink:#e8edf2;--muted:#98a4b3;--line:#2c3642;--purple:#a99cf5;--purple-t:#2a2547;--coral:#f2937e;--coral-t:#3d2620;--slate:#a9b5c3;--slate-t:#242c36;--teal:#6fd0c0;--teal-t:#1c3430;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#11161c;--surface:#1a212a;--ink:#e8edf2;--muted:#98a4b3;--line:#2c3642;--purple:#a99cf5;--purple-t:#2a2547;--coral:#f2937e;--coral-t:#3d2620;--slate:#a9b5c3;--slate-t:#242c36;--teal:#6fd0c0;--teal-t:#1c3430;color-scheme:dark}
+*,*:before,*:after{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Avenir Next","Segoe UI",system-ui,sans-serif}
+main{max-width:760px;margin:0 auto;padding:28px 18px 56px}
+h1{font-size:1.5rem;line-height:1.25;margin:0 0 6px;letter-spacing:-.01em}
+.lede{color:var(--muted);margin:0 0 24px}
+.flow{display:flex;flex-wrap:wrap;align-items:stretch;gap:8px}
+.arr{align-self:center;color:var(--muted);font-size:1.1rem}
+.arr:before{content:"\2192"}
+.node{flex:1 1 120px;text-align:left;font:inherit;color:var(--ink);background:var(--tint);border:1.5px solid transparent;border-radius:10px;padding:12px 12px 10px;cursor:pointer;display:flex;flex-direction:column;gap:2px}
+.node:hover{border-color:var(--edge)}
+.node:focus-visible,.reset:focus-visible,.item input:focus-visible{outline:3px solid var(--edge);outline-offset:2px}
+.node[aria-pressed="true"]{border-color:var(--edge);box-shadow:0 0 0 2px var(--edge)}
+.node b{font-size:.98rem}
+.node small{color:var(--muted);font-size:.8rem;line-height:1.3}
+.node .cnt{margin-top:6px;font-size:.8rem;font-weight:600;color:var(--edge)}
+.purple{--tint:var(--purple-t);--edge:var(--purple)}
+.coral{--tint:var(--coral-t);--edge:var(--coral)}
+.slate{--tint:var(--slate-t);--edge:var(--slate)}
+.teal{--tint:var(--teal-t);--edge:var(--teal)}
+.group{margin-top:22px}
+.group h3{font-size:.95rem;margin:0 0 2px}
+.group p{color:var(--muted);font-size:.85rem;margin:0 0 10px}
+.group .node{max-width:340px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;margin:14px 2px 22px;font-size:.82rem;color:var(--muted)}
+.legend i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px;vertical-align:-1px;background:var(--edge)}
+.panel{background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--edge);border-radius:10px;padding:18px 18px 12px}
+.panel h2{font-size:1.15rem;margin:0}
+.panel p{margin:2px 0 12px;color:var(--muted);font-size:.92rem}
+.item{display:flex;gap:12px;align-items:flex-start;padding:9px 0;border-top:1px solid var(--line);cursor:pointer}
+.item input{margin-top:4px;width:18px;height:18px;accent-color:var(--edge);flex:none}
+.item span{max-width:60ch}
+.item input:checked+span{color:var(--muted);text-decoration:line-through}
+code{font:.86em ui-monospace,Menlo,Consolas,monospace;background:var(--slate-t);padding:1px 5px;border-radius:4px}
+.foot{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:16px;color:var(--muted);font-size:.88rem}
+.reset{font:inherit;background:none;border:1px solid var(--line);color:var(--muted);border-radius:8px;padding:5px 12px;cursor:pointer}
+@media (max-width:640px){.flow{flex-direction:column}.arr{align-self:flex-start;padding-left:14px}.arr:before{content:"\2193"}}
+</style>
+</head>
+<body>
+<main>
+<h1>Voice browser agent: build plan</h1>
+<p class="lede">Tap a box to see its to-do list. Ticks are saved in this browser.</p>
+<div class="flow" id="flow"></div>
+<div class="group"><h3>Specialized services</h3><p>Helpers that digest a web page for you. Instagram saving is the first.</p><div class="flow" id="flow2"></div></div>
+<div class="legend">
+<span class="purple"><i></i>AI #1: voice to text</span>
+<span class="coral"><i></i>AI #2: thinks and decides</span>
+<span class="slate"><i></i>Extension and browser</span>
+<span class="teal"><i></i>Specialized service</span>
+</div>
+<section class="panel" id="panel" aria-live="polite"></section>
+</main>
+<script>
+var STEPS=[
+{id:'voice',t:'You speak',s:'Side panel with mic',k:'slate',d:'The extension shell: one codebase, a side panel, and a mic button.',items:[
+'Scaffold the extension with WXT (Chrome, Firefox and Safari from one codebase)',
+'Write the manifest and a side panel with a mic button and chat log',
+'Sort out mic permission, which is fiddly inside extensions',
+'Show live status: listening, thinking, acting']},
+{id:'stt',t:'Transcriber',s:'AI #1: speech to text',k:'purple',d:'Turns your voice into a plain sentence. Nothing more.',items:[
+'Write one <code>transcribe(audio)</code> function that every provider plugs into',
+'Start with the browser’s Web Speech API (free)',
+'Add Whisper behind the same function',
+'Try ElevenLabs and Mistral’s Voxtral',
+'Pick the default once you’ve compared them']},
+{id:'llm',t:'Planner LLM',s:'AI #2: picks next action',k:'coral',d:'Works out the goal, then picks one action at a time through OpenRouter.',items:[
+'Get an OpenRouter key and check whether your free Mistral key works via bring-your-own-key',
+'Write <code>decideNextStep()</code> as a <code>fetch</code> to OpenRouter’s endpoint',
+'Make the model name a settings field so swapping models is a config change',
+'Define the action format as JSON: search, open, click, type, scroll, done',
+'Keep the key in <code>chrome.storage</code> and set a spending cap in the dashboard',
+'Add a max-steps cap and a confirm prompt before submit or buy']},
+{id:'tools',t:'Browser tools',s:'Search, open, click',k:'slate',d:'The loop in the service worker: read, ask, act, repeat.',items:[
+'Build the service worker loop: read page, ask planner, act, repeat',
+'Content script that returns a trimmed list of clickable and input elements with ids',
+'Actions: <code>click(id)</code>, <code>type(id, text)</code>, <code>scroll</code>',
+'Web search by opening a search engine page and reading the results (no search API yet)',
+'Later: screenshots with <code>chrome.tabs.captureVisibleTab</code>']},
+{id:'web',t:'Web pages',s:'Results, sites, buttons',k:'slate',d:'Where the work happens, plus the cross-browser and Instagram follow-ups.',items:[
+'Test everything in Chrome first',
+'Stick to content scripts so Firefox and Safari can work (<code>chrome.debugger</code> is Chromium-only)',
+
+'Later: build and test the Firefox and Safari versions']},
+{id:'insta',t:'Instagram saving',s:'Service 1: image text + caption',k:'teal',g:2,d:'Save a post as its image text plus its caption, then act on it.',items:[
+'Capture the post as a screenshot with <code>chrome.tabs.captureVisibleTab</code>',
+'Grab the post’s caption text from the page with a content script',
+'Send the screenshot to a vision model through OpenRouter to pull out any text in the image',
+'Combine everything into one record: image text, caption, post link and the screenshot',
+'Decide where records are saved (a download, or a list inside the extension)',
+'Later: if the post is an event, add it to Google Calendar or make an add-to-calendar link',
+'Later: if there’s an address, make a Google Maps link',
+'Later: add a Maps directions link from your current location (needs location permission)']}
+];
+var sel='voice',done={};
+try{done=JSON.parse(localStorage.getItem('vba-done')||'{}')}catch(e){}
+function save(){try{localStorage.setItem('vba-done',JSON.stringify(done))}catch(e){}}
+function count(s){var n=0;s.items.forEach(function(_,i){if(done[s.id+i])n++});return n}
+function render(){
+[1,2].forEach(function(g){
+var h='',n=0;
+STEPS.forEach(function(s){
+if((s.g||1)!==g)return;
+h+=(n++?'<span class="arr" aria-hidden="true"></span>':'')+'<button class="node '+s.k+'" data-id="'+s.id+'" aria-pressed="'+(s.id===sel)+'"><b>'+s.t+'</b><small>'+s.s+'</small><span class="cnt">'+count(s)+' of '+s.items.length+' done</span></button>';
+});
+document.getElementById(g===1?'flow':'flow2').innerHTML=h;
+});
+var s=STEPS.filter(function(x){return x.id===sel})[0],p=document.getElementById('panel');
+p.className='panel '+s.k;
+var l='';
+s.items.forEach(function(t,i){
+l+='<label class="item"><input type="checkbox" data-k="'+s.id+i+'"'+(done[s.id+i]?' checked':'')+'><span>'+t+'</span></label>';
+});
+var total=0,all=0;STEPS.forEach(function(x){total+=count(x);all+=x.items.length});
+p.innerHTML='<h2>'+s.t+'</h2><p>'+s.d+'</p>'+l+'<div class="foot"><span>'+total+' of '+all+' done overall</span><button class="reset" id="reset">Reset ticks</button></div>';
+}
+document.addEventListener('click',function(e){
+var n=e.target.closest('.node');
+if(n){sel=n.dataset.id;render();var b=document.querySelector('.node[data-id="'+sel+'"]');if(b)b.focus();return}
+if(e.target.id==='reset'){done={};save();render()}
+});
+document.addEventListener('change',function(e){
+var k=e.target.dataset&&e.target.dataset.k;
+if(!k)return;
+if(e.target.checked)done[k]=1;else delete done[k];
+save();
+var y=window.scrollY;render();window.scrollTo(0,y);
+});
+render();
+</script>
+</body>
+</html>
