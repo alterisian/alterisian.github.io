@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f5ef">
+  <title>LinguaLink — Talk more. Understand more.</title>
+  <style>
+    :root {
+      --ink: #202a35;
+      --muted: #65717b;
+      --paper: #f7f5ef;
+      --white: #fffefa;
+      --accent: #008069;
+      --accent-dark: #075e54;
+      --line: #e6e3da;
+      --tint: #e7f5f1;
+      --tint-line: #bfe3d9;
+      --tint-hover: #d3ece4;
+      --bubble-out: #d9fdd3;
+      --bubble-out-line: #bfe8b8;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; background: var(--paper); color: var(--ink);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    .page { width: min(1080px, calc(100% - 40px)); margin: 0 auto; }
+    header { height: 56px; display: flex; align-items: center; justify-content: space-between; }
+    .brand { font-size: 20px; font-weight: 760; letter-spacing: -1px; }
+    .brand span { color: var(--accent); }
+    .beta { border: 1px solid var(--tint-line); color: var(--accent-dark); background: var(--tint); border-radius: 99px; padding: 7px 12px; font-size: 11px; font-weight: 750; letter-spacing: .09em; text-transform: uppercase; }
+    main { padding: 14px 0 24px; text-align: center; }
+    .eyebrow { color: var(--accent); font-size: 12px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; margin-bottom: 10px; }
+    h1 br { display: none; }
+    h1 { max-width: 900px; margin: 0 auto; font-size: clamp(34px, 5vw, 54px); line-height: 1.02; letter-spacing: -.06em; font-weight: 780; }
+    .intro { max-width: 720px; margin: 14px auto 0; color: var(--muted); font-size: clamp(15px, 1.5vw, 17px); line-height: 1.5; }
+    .conversation { display: flex; justify-content: center; align-items: center; gap: 12px; margin: 18px auto 24px; }
+    .bubble { background: var(--white); border: 1px solid var(--line); border-radius: 18px; padding: 9px 15px; font-size: 14px; box-shadow: 0 5px 18px #202a3508; }
+    .bubble strong { display: block; font-size: 10px; text-transform: uppercase; letter-spacing: .1em; color: var(--muted); margin-bottom: 4px; }
+    .bubble.es { background: var(--bubble-out); border-color: var(--bubble-out-line); }
+    .swap { color: var(--accent); font-size: 22px; font-weight: 700; }
+    h2 { font-size: 22px; letter-spacing: -.04em; margin: 0 0 5px; }
+    .pricing-copy { color: var(--muted); margin: 0 0 16px; font-size: 14px; }
+    .plans { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; text-align: left; }
+    .plan { position: relative; display: flex; flex-direction: column; padding: 20px; border: 1px solid var(--line); border-radius: 17px; background: var(--white); }
+    .plan.featured { border: 2px solid var(--accent); padding: 19px; box-shadow: 0 12px 32px #00806914; }
+    .plan-name { font-weight: 750; font-size: 16px; }
+    .price { margin: 10px 0 3px; font-size: 34px; font-weight: 780; letter-spacing: -.06em; }
+    .period { color: var(--muted); font-size: 13px; }
+    .detail { margin: 10px 0 16px; color: var(--muted); font-size: 14px; line-height: 1.5; }
+    .cta { display: block; margin-top: auto; width: 100%; padding: 13px 16px; border: 0; border-radius: 10px; background: var(--tint); color: var(--accent-dark); text-align: center; text-decoration: none; font: inherit; font-size: 14px; font-weight: 750; cursor: pointer; transition: background .15s, transform .15s; }
+    .cta:hover { background: var(--tint-hover); transform: translateY(-1px); }
+    .featured .cta { background: var(--accent); color: white; }
+    .featured .cta:hover { background: var(--accent-dark); }
+    .popular { position: absolute; top: -12px; right: 17px; background: var(--bubble-out); color: var(--accent-dark); border-radius: 99px; padding: 5px 9px; font-size: 10px; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; }
+    .fineprint { margin: 12px 0 0; color: #899198; font-size: 12px; }
+    footer { border-top: 1px solid var(--line); padding: 14px 0 18px; color: #899198; font-size: 12px; text-align: center; }
+    @media (max-width: 700px) {
+      header { height: 48px; }
+      main { display: flex; flex-direction: column; padding: 6px 0 28px; }
+      /* Prices first on mobile: headline, then plans, then the story. */
+      .eyebrow { display: none; }
+      h1 { order: 1; font-size: 34px; }
+      h1 br { display: inline; }
+      h2 { order: 2; margin-top: 16px; }
+      .pricing-copy { order: 3; margin-bottom: 12px; }
+      .plans { order: 4; grid-template-columns: 1fr; gap: 12px; width: 100%; max-width: 440px; margin: 0 auto; }
+      .fineprint { order: 5; }
+      .intro { order: 6; margin-top: 28px; }
+      .conversation { order: 7; margin: 18px auto 0; gap: 7px; }
+      .bubble { padding: 9px 11px; font-size: 12px; }
+      .plan { min-height: 0; }
+    }
+    /* Short laptop screens: squeeze a little more so everything fits without scrolling. */
+    @media (min-width: 701px) and (max-height: 760px) {
+      header { height: 44px; }
+      .eyebrow { display: none; }
+      main { padding-top: 6px; }
+      .conversation { margin: 12px auto 16px; }
+      .pricing-copy { margin-bottom: 10px; }
+      .plan { padding: 16px; }
+      .plan.featured { padding: 15px; }
+      .detail { margin: 6px 0 12px; }
+    }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; } }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header>
+      <div class="brand">lingua<span>link</span></div>
+      <div class="beta" data-i18n="beta">Currently in beta</div>
+    </header>
+
+    <main>
+      <div class="eyebrow" data-i18n="eyebrow">Two languages. One conversation.</div>
+      <h1 data-i18n="headline">Talk more. <br>Understand more.</h1>
+      <p class="intro" data-i18n="intro">Want to chat more with Spanish speakers, but your Spanish is a bit ropey? Or wish you understood your English-speaking friends a little better — and that they spoke more Spanish? LinguaLink helps you have the conversation.</p>
+
+      <div class="conversation" aria-label="Example conversation">
+        <div class="bubble"><strong data-i18n="english">English</strong><span data-i18n="bubble1">Fancy a coffee?</span></div>
+        <div class="swap" aria-hidden="true">⇄</div>
+        <div class="bubble es"><strong data-i18n="spanish">Español</strong><span>¿Te apetece un café?</span></div>
+      </div>
+
+      <h2 data-i18n="pricingTitle">Give it a try</h2>
+      <p class="pricing-copy" data-i18n="pricingIntro">Start free. Upgrade when you want to chat more.</p>
+
+      <section class="plans" id="plans" aria-label="Plans">
+        <article class="plan" data-plan="free">
+          <div class="plan-name" data-i18n="freeName">Free</div>
+          <div class="price">€0</div>
+          <div class="period" data-i18n="forever">forever</div>
+          <p class="detail" data-i18n="freeDetail">A little conversation to get you started. Limited usage.</p>
+          <a class="cta" data-cta="free" href="https://lingualink.fly.dev/?price=0&position=left" data-i18n="freeCta">Try for free</a>
+        </article>
+
+        <article class="plan featured" data-plan="plus">
+          <span class="popular" data-i18n="popular">A little more</span>
+          <div class="plan-name" data-i18n="plusName">More</div>
+          <div class="price" data-price="plus">€4.99</div>
+          <div class="period" data-i18n="perMonth">per month</div>
+          <p class="detail" data-i18n="plusDetail">More time to practise, connect and keep the conversation going.</p>
+          <a class="cta" data-cta="plus" href="https://lingualink.fly.dev/?price=4.99&position=middle" data-i18n="plusCta">Choose More</a>
+        </article>
+
+        <article class="plan" data-plan="unlimited">
+          <div class="plan-name" data-i18n="unlimitedName">Unlimited</div>
+          <div class="price" data-price="unlimited">€9.99</div>
+          <div class="period" data-i18n="perMonth">per month</div>
+          <p class="detail" data-i18n="unlimitedDetail">No usage limits. Chat as often as you like.</p>
+          <a class="cta" data-cta="unlimited" href="https://lingualink.fly.dev/?price=9.99&position=right" data-i18n="unlimitedCta">Go unlimited</a>
+        </article>
+      </section>
+      <p class="fineprint" data-i18n="fineprint">Currently in beta. Pricing and usage limits may change.</p>
+    </main>
+    <footer>lingualink · <span data-i18n="footer">Better conversations, in both languages.</span></footer>
+  </div>
+
+  <script>
+    // Price test: every new visitor gets a random price for each plan, from 1.99 to 19.99.
+    // Free stays at 0. Unlimited is always priced above More.
+    const MIN = 1, MAX = 19; // euros; prices end in .99
+    const randomInt = (lo, hi) => lo + Math.floor(Math.random() * (hi - lo + 1));
+    const toPrice = euros => Number((euros + 0.99).toFixed(2));
+
+    // Sticky per visitor, so a page refresh doesn't show a different price.
+    let plans;
+    try { plans = JSON.parse(localStorage.getItem("ll_prices")); } catch (e) {}
+    const inRange = p => typeof p === "number" && p >= 1.99 && p <= 19.99;
+    const valid = plans && inRange(plans.plus?.price) && inRange(plans.unlimited?.price) && plans.unlimited.price > plans.plus.price;
+    if (!valid) {
+      const plusEuros = randomInt(MIN, MAX - 1);
+      const unlimitedEuros = randomInt(plusEuros + 1, MAX);
+      plans = { free: { price: 0 }, plus: { price: toPrice(plusEuros) }, unlimited: { price: toPrice(unlimitedEuros) } };
+      try { localStorage.setItem("ll_prices", JSON.stringify(plans)); } catch (e) {}
+    }
+
+    const copy = {
+      en: {
+        beta: "Currently in beta", eyebrow: "Two languages. One conversation.",
+        headline: "Talk more. <br>Understand more.",
+        intro: "Want to chat more with Spanish speakers, but your Spanish is a bit ropey? Or wish you understood your English-speaking friends a little better — and that they spoke more Spanish? LinguaLink helps you have the conversation.",
+        english: "English", spanish: "Español", bubble1: "Fancy a coffee?",
+        pricingTitle: "Give it a try", pricingIntro: "Start free. Upgrade when you want to chat more.",
+        freeName: "Free", forever: "forever", freeDetail: "A little conversation to get you started. Limited usage.", freeCta: "Try for free",
+        plusName: "More", perMonth: "per month", plusDetail: "More time to practise, connect and keep the conversation going.", plusCta: "Choose More",
+        popular: "A little more", unlimitedName: "Unlimited", unlimitedDetail: "No usage limits. Chat as often as you like.", unlimitedCta: "Go unlimited",
+        fineprint: "Currently in beta. Pricing and usage limits may change.", footer: "Better conversations, in both languages."
+      },
+      es: {
+        beta: "Actualmente en beta", eyebrow: "Dos idiomas. Una conversación.",
+        headline: "Habla más. <br>Entiende mejor.",
+        intro: "¿Te gustaría hablar más con gente que habla inglés, pero tu inglés está un poco flojo? ¿O te gustaría entender mejor a tus amigos angloparlantes y que ellos hablasen más español? LinguaLink te ayuda a mantener la conversación.",
+        english: "English", spanish: "Español", bubble1: "Fancy a coffee?",
+        pricingTitle: "Pruébalo", pricingIntro: "Empieza gratis. Amplía tu plan cuando quieras hablar más.",
+        freeName: "Gratis", forever: "para siempre", freeDetail: "Un poco de conversación para empezar. Uso limitado.", freeCta: "Pruébalo gratis",
+        plusName: "Más", perMonth: "al mes", plusDetail: "Más tiempo para practicar, conectar y mantener la conversación.", plusCta: "Elegir Más",
+        popular: "Un poco más", unlimitedName: "Ilimitado", unlimitedDetail: "Sin límites de uso. Habla todo lo que quieras.", unlimitedCta: "Sin límites",
+        fineprint: "Actualmente en beta. Los precios y límites de uso pueden cambiar.", footer: "Mejores conversaciones, en los dos idiomas."
+      }
+    };
+
+    const language = (navigator.languages?.[0] || navigator.language || "en").toLowerCase().startsWith("es") ? "es" : "en";
+    document.documentElement.lang = language;
+    document.querySelectorAll("[data-i18n]").forEach(el => {
+      const value = copy[language][el.dataset.i18n];
+      if (value) el.innerHTML = value;
+    });
+
+    // Shuffle the plans so each plan occupies a different position on each visit.
+    const order = Object.keys(plans);
+    for (let i = order.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [order[i], order[j]] = [order[j], order[i]];
+    }
+    const positions = ["left", "middle", "right"];
+    const container = document.getElementById("plans");
+    order.forEach((key, index) => {
+      const card = container.querySelector(`[data-plan="${key}"]`);
+      const position = positions[index];
+      const price = plans[key].price;
+      const priceEl = card.querySelector("[data-price]");
+      if (priceEl) priceEl.textContent = new Intl.NumberFormat(language === "es" ? "es-ES" : "en-IE", { style: "currency", currency: "EUR" }).format(price);
+      const link = card.querySelector(".cta");
+      link.href = `https://lingualink.fly.dev/?plan=${encodeURIComponent(key)}&price=${encodeURIComponent(price)}&position=${encodeURIComponent(position)}`;
+      container.appendChild(card);
+    });
+  </script>
+</body>
+</html>
