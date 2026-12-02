@@ -1,0 +1,49 @@
+name: Wordans image checker
+
+on:
+  schedule:
+    - cron: "0 7 * * *"   # every day at 07:00 UTC
+  workflow_dispatch:       # "Run workflow" button in the Actions tab
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: wordans_image_checker
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "3.4"
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Run the test
+        run: |
+          set -o pipefail
+          bash run.sh --yes --with-deps 2>&1 | tee test-log.txt
+
+      - name: Add the end of the log to the run summary
+        if: always()
+        run: |
+          {
+            echo '### Image test log (last 40 lines)'
+            echo '```'
+            tail -n 40 test-log.txt
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Keep the full log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-log
+          path: wordans_image_checker/test-log.txt

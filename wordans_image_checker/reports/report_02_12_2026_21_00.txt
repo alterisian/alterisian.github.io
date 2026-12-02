@@ -1,0 +1,62 @@
+WORDANS PRODUCT IMAGE TEST: RUN REPORT
+======================================
+Date:     02/12/2026, 21:00
+Page:     https://www.wordans.ca/blank-apparel-accessories-c37029/t-shirts-s2729
+Result:   FAIL (bug reproduced)
+Duration: 28.2s (1 test, 3 assertions, 1 failure, 0 errors)
+
+Environment
+-----------
+ruby 3.4.5, node v22.23.5 (project-local), playwright 1.65.1,
+Chromium 159.0.8154.6 (headless), minitest 6.1.0
+
+SUMMARY
+-------
+Setup worked first time: Node 22, the gems and Chromium all installed
+inside the project folder, and the test ran.
+
+The test reproduced the bug. 54 of the 55 large images on the page were
+broken in the DOM (naturalWidth == 0):
+
+  - 52 product images, all from img.netenders.com (*_mediumbig.jpg)
+  -  2 footer app-store badges on assets.wordans.ca (Apple, Google)
+
+Only one large image loaded successfully.
+
+The network log shows no 4xx/5xx responses and no failed requests for
+the product images. The only failed image request was the header search
+icon (assets.wordans.com/.../search_icon.svg), blocked with
+net::ERR_BLOCKED_BY_ORB. That is a separate, smaller problem. ORB blocks
+cross-origin responses that are not served as a valid image, so the
+likely cause is a wrong content-type on that SVG.
+
+The page's 'load' event also did not fire within 15s, which means some
+resources never finished. Together with the empty error log, the most
+likely explanation is that the product image requests hang (no response)
+rather than error. That is a hypothesis: the listeners used in this run
+only see requests that finish or fail, so a hanging request is invisible
+to them.
+
+FLAWS IN THIS RUN OF THE TEST
+-----------------------------
+1. The two footer badges are noise, not product images.
+2. The first assertion stopped the test, so the "image requests failed"
+   assertion never ran and its result was never reported.
+
+Both are addressed in the next version: site-chrome images are reported
+separately and ignored, all problems are reported together, and image
+requests that never get a response are logged with how long they waited.
+
+NEXT STEPS
+----------
+1. Check one product image directly. If it hangs, or returns an odd
+   status or content-type, the problem is the image CDN:
+
+   curl -sI -m 20 "https://img.netenders.com/@wordans/files/models/2010/12/1/160/160_mediumbig.jpg?width=321&height=481&timestamp=1784249399"
+
+2. Put that image URL in urls.txt and run it on its own (the next
+   version of the test does this: page URLs run in the browser, image
+   URLs are fetched directly).
+3. If the direct request works but the browser still shows blanks, look
+   at the page's lazy-load JavaScript and at hotlink/referer rules on
+   img.netenders.com.

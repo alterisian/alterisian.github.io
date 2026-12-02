@@ -1,0 +1,10 @@
+# One URL per line. Blank lines and lines starting with # are ignored.
+#
+# Page URLs  -> loaded in a browser; every large product image on the page is checked.
+# Image URLs -> (.jpg .png .webp .svg ...) fetched directly; status, type and speed are checked.
+
+# The page with the problem
+https://www.wordans.ca/blank-apparel-accessories-c37029/t-shirts-s2729
+
+# One image that failed to load on that page (from the 02/12/2026 run)
+https://img.netenders.com/@wordans/files/models/2010/12/1/160/160_mediumbig.jpg?width=321&height=481&timestamp=1784249399
