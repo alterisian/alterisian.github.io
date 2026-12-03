@@ -2,9 +2,12 @@ name: Wordans image checker
 
 on:
   schedule:
-    - cron: "0 7 * * 1"     # every Monday at 07:00 UTC
-    - cron: "20 11 3 12 *"  # 3 Dec at 11:20 UTC (12:20 local), one-off: delete afterwards
-  workflow_dispatch:         # "Run workflow" button in the Actions tab
+    - cron: "0 7 * * 1"   # every Monday at 07:00 UTC
+  push:
+    paths:
+      - "wordans_image_checker/**"
+      - ".github/workflows/wordans-image-checker.yml"
+  workflow_dispatch:       # "Run workflow" button in the Actions tab
 
 permissions:
   contents: read
