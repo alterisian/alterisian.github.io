@@ -61,7 +61,7 @@
     .featured .cta { background: var(--accent); color: white; }
     .featured .cta:hover { background: var(--accent-dark); }
     .popular { position: absolute; top: -12px; right: 17px; background: var(--bubble-out); color: var(--accent-dark); border-radius: 99px; padding: 5px 9px; font-size: 10px; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; }
-    .fineprint { margin: 12px 0 0; color: #899198; font-size: 12px; }
+    .fineprint { margin: 12px 0 0; color: #899198; font-size: 12px; text-align: center; }
     footer a { color: var(--accent-dark); font-weight: 650; text-decoration: none; }
     footer a:hover { text-decoration: underline; }
     .partner { margin-top: 4px; }
@@ -142,21 +142,21 @@
       <p class="pricing-copy" data-i18n="pricingIntro">Start free. Upgrade for more, and help steer what we build next.</p>
 
       <section class="plans" id="plans" aria-label="Plans">
-        <article class="plan" data-plan="free">
-          <div class="plan-name" data-i18n="freeName">Free</div>
-          <div class="price" data-price="free">€0</div>
+        <article class="plan" data-plan="more">
+          <div class="plan-name" data-i18n="freeName">More</div>
+          <div class="price" data-price="more">€0</div>
           <div class="period" data-i18n="forever">forever</div>
           <p class="detail" data-i18n="freeDetail">Use it a little each week, for as long as you like.</p>
-          <a class="cta" data-cta="free" href="https://lingualink.fly.dev/?price=0&position=left" data-i18n="freeCta">Try for free</a>
+          <a class="cta" data-cta="more" data-plan="more" data-price="0" data-position="left" href="/?plan=more&price=0&position=left" data-i18n="freeCta">Choose More</a>
         </article>
 
-        <article class="plan featured" data-plan="plus">
-          <span class="popular" data-i18n="popular">A little more</span>
-          <div class="plan-name" data-i18n="plusName">More</div>
-          <div class="price" data-price="plus">€4.99</div>
+        <article class="plan featured" data-plan="limited">
+          <span class="popular" data-i18n="popular">Limited</span>
+          <div class="plan-name" data-i18n="plusName">Limited</div>
+          <div class="price" data-price="limited">€4.99</div>
           <div class="period" data-i18n="perMonth">per month</div>
           <p class="detail" data-i18n="plusDetail">More time to practise, connect and keep the conversation going.</p>
-          <a class="cta" data-cta="plus" href="https://lingualink.fly.dev/?price=4.99&position=middle" data-i18n="plusCta">Choose More</a>
+          <a class="cta" data-cta="limited" data-plan="limited" data-price="4.99" data-position="middle" href="/?plan=limited&price=4.99&position=middle" data-i18n="plusCta">Choose Limited</a>
         </article>
 
         <article class="plan" data-plan="unlimited">
@@ -164,7 +164,7 @@
           <div class="price" data-price="unlimited">€9.99</div>
           <div class="period" data-i18n="perMonth">per month</div>
           <p class="detail" data-i18n="unlimitedDetail">No usage limits. Chat as often as you like.</p>
-          <a class="cta" data-cta="unlimited" href="https://lingualink.fly.dev/?price=9.99&position=right" data-i18n="unlimitedCta">Go unlimited</a>
+          <a class="cta" data-cta="unlimited" data-plan="unlimited" data-price="9.99" data-position="right" href="/?plan=unlimited&price=9.99&position=right" data-i18n="unlimitedCta">Go unlimited</a>
         </article>
       </section>
       <p class="fineprint" data-i18n="fineprint">Currently in beta. Pricing and usage limits may change.</p>
@@ -176,22 +176,28 @@
   </div>
 
   <script>
-    // Price test: every new visitor gets a random price for each plan, from 1.99 to 19.99.
-    // Free stays at 0. Unlimited is always priced above More.
-    const MIN = 1, MAX = 19; // euros; prices end in .99
-    const randomInt = (lo, hi) => lo + Math.floor(Math.random() * (hi - lo + 1));
-    const toPrice = euros => Number((euros + 0.99).toFixed(2));
+    const newId = () => (crypto.randomUUID ? crypto.randomUUID() : `${Date.now()}-${Math.random().toString(36).slice(2)}`);
+    let visitorId;
+    try { visitorId = localStorage.getItem("ll_visitor_id") || newId(); localStorage.setItem("ll_visitor_id", visitorId); } catch (e) { visitorId = newId(); }
+    let sessionId;
+    try { sessionId = sessionStorage.getItem("ll_session_id") || newId(); sessionStorage.setItem("ll_session_id", sessionId); } catch (e) { sessionId = newId(); }
+    const impressionId = newId();
 
-    // Sticky per visitor, so a page refresh doesn't show a different price.
+    // Price test: generate cent values once per page load, with unlimited above limited.
+    const randomInt = (lo, hi) => lo + Math.floor(Math.random() * (hi - lo + 1));
+    const centsToPrice = cents => Number((cents / 100).toFixed(2));
+
     let plans;
-    try { plans = JSON.parse(localStorage.getItem("ll_prices")); } catch (e) {}
-    const inRange = p => typeof p === "number" && p >= 1.99 && p <= 19.99;
-    const valid = plans && inRange(plans.plus?.price) && inRange(plans.unlimited?.price) && plans.unlimited.price > plans.plus.price;
+    try { plans = JSON.parse(localStorage.getItem("ll_prices_v2")); } catch (e) {}
+    const inRange = p => typeof p === "number" && p >= 1 && p <= 19.99;
+    const valid = plans && inRange(plans.limited?.price) && inRange(plans.unlimited?.price) && plans.unlimited.price > plans.limited.price;
     if (!valid) {
-      const plusEuros = randomInt(MIN, MAX - 1);
-      const unlimitedEuros = randomInt(plusEuros + 1, MAX);
-      plans = { free: { price: 0 }, plus: { price: toPrice(plusEuros) }, unlimited: { price: toPrice(unlimitedEuros) } };
-      try { localStorage.setItem("ll_prices", JSON.stringify(plans)); } catch (e) {}
+      const limitedCents = randomInt(100, 1899);
+      const remainingCents = 1999 - limitedCents;
+      const gapCents = randomInt(1, Math.max(1, remainingCents));
+      const unlimitedCents = Math.min(1999, limitedCents + gapCents);
+      plans = { more: { price: 0 }, limited: { price: centsToPrice(limitedCents) }, unlimited: { price: centsToPrice(unlimitedCents) } };
+      try { localStorage.setItem("ll_prices_v2", JSON.stringify(plans)); } catch (e) {}
     }
 
     const copy = {
@@ -201,8 +207,8 @@
         intro: "Met someone at an intercambio, or want to chat with a friend in their language? Each of you writes in your own language and LinguaLink translates, so you understand each other and you both get to practise. One link, no copy and paste.",
         english: "English", spanish: "Español", bubble1: "Fancy a coffee?",
         pricingTitle: "Give it a try", pricingIntro: "Start free. Upgrade for more, and help steer what we build next.",
-        freeName: "Free", forever: "forever", freeDetail: "Use it a little each week, for as long as you like.", freeCta: "Try for free",
-        plusName: "More", perMonth: "per month", plusDetail: "More time to practise, connect and keep the conversation going.", plusCta: "Choose More",
+        freeName: "More", forever: "forever", freeDetail: "Use it a little each week, for as long as you like.", freeCta: "Choose More",
+        plusName: "Limited", perMonth: "per month", plusDetail: "More time to practise, connect and keep the conversation going.", plusCta: "Choose Limited",
         popular: "A little more", unlimitedName: "Unlimited", unlimitedDetail: "No usage limits. Chat as often as you like.", unlimitedCta: "Go unlimited",
         partner: "Want to partner?", partnerLink: "Message us on Instagram", fineprint: "Currently in beta. Pricing and usage limits may change.", footer: "Better conversations, in both languages."
       },
@@ -212,8 +218,8 @@
         intro: "¿Has conocido a alguien en un intercambio, o quieres hablar con un amigo en su idioma? Cada uno escribe en el suyo y LinguaLink traduce: os entendéis y los dos practicáis. Un enlace, sin copiar y pegar.",
         english: "English", spanish: "Español", bubble1: "Fancy a coffee?",
         pricingTitle: "Pruébalo", pricingIntro: "Empieza gratis. Amplía tu plan y ayuda a decidir qué construimos.",
-        freeName: "Gratis", forever: "para siempre", freeDetail: "Úsalo un poco cada semana, todo el tiempo que quieras.", freeCta: "Pruébalo gratis",
-        plusName: "Más", perMonth: "al mes", plusDetail: "Más tiempo para practicar, conectar y mantener la conversación.", plusCta: "Elegir Más",
+        freeName: "Más", forever: "para siempre", freeDetail: "Úsalo un poco cada semana, todo el tiempo que quieras.", freeCta: "Elegir Más",
+        plusName: "Limitado", perMonth: "al mes", plusDetail: "Más tiempo para practicar, conectar y mantener la conversación.", plusCta: "Elegir Limitado",
         popular: "Un poco más", unlimitedName: "Ilimitado", unlimitedDetail: "Sin límites de uso. Habla todo lo que quieras.", unlimitedCta: "Sin límites",
         partner: "¿Quieres colaborar con nosotros?", partnerLink: "Escríbenos por Instagram", fineprint: "Actualmente en beta. Los precios y límites de uso pueden cambiar.", footer: "Mejores conversaciones, en los dos idiomas."
       }
@@ -226,12 +232,14 @@
     if (!copy[language]) { try { language = localStorage.getItem("ll_lang"); } catch (e) {} }
     if (!copy[language]) language = detect();
 
-    // Shuffle the plans so each plan occupies a different position on each visit.
+    // Shuffle the plans so each plan occupies a random position on each visit.
     const order = Object.keys(plans);
     for (let i = order.length - 1; i > 0; i--) {
       const j = Math.floor(Math.random() * (i + 1));
       [order[i], order[j]] = [order[j], order[i]];
     }
+    try { localStorage.setItem("ll_order", JSON.stringify(order)); } catch (e) {}
+
     const positions = ["left", "middle", "right"];
     const container = document.getElementById("plans");
     order.forEach(key => container.appendChild(container.querySelector(`[data-plan="${key}"]`)));
@@ -249,7 +257,22 @@
         const price = plans[key].price;
         const priceEl = card.querySelector("[data-price]");
         if (priceEl) priceEl.textContent = price === 0 ? money.format(0).replace(/[.,]00/, "") : money.format(price);
-        card.querySelector(".cta").href = `https://lingualink.fly.dev/?plan=${encodeURIComponent(key)}&price=${encodeURIComponent(price)}&position=${encodeURIComponent(positions[index])}&lang=${language}`;
+        const cta = card.querySelector(".cta");
+        cta.dataset.plan = key;
+        cta.dataset.price = String(price);
+        cta.dataset.position = positions[index];
+        let distinctId = "";
+        try { distinctId = typeof posthog !== "undefined" && posthog.get_distinct_id ? posthog.get_distinct_id() : ""; } catch (e) {}
+        const appUrl = new URL("/", window.location.origin);
+        appUrl.searchParams.set("plan", key);
+        appUrl.searchParams.set("price", String(price));
+        appUrl.searchParams.set("position", positions[index]);
+        appUrl.searchParams.set("lang", language);
+        appUrl.searchParams.set("impression_id", impressionId);
+        appUrl.searchParams.set("visitor_id", visitorId);
+        appUrl.searchParams.set("session_id", sessionId);
+        if (distinctId) appUrl.searchParams.set("ph_id", distinctId);
+        cta.href = appUrl.toString();
       });
       document.querySelectorAll(".lang button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.lang === language)));
     }
@@ -259,19 +282,52 @@
       try { localStorage.setItem("ll_lang", language); } catch (e) {}
       render();
     }));
+    document.querySelectorAll(".cta").forEach(cta => cta.addEventListener("click", () => {
+      if (typeof posthog === "undefined") return;
+      const properties = {
+        plan: cta.dataset.plan,
+        price: cta.dataset.price,
+        position: cta.dataset.position
+      };
+      posthog.capture("pricing_selected", properties);
+
+      let distinctId = "";
+      try { distinctId = posthog.get_distinct_id ? posthog.get_distinct_id() : ""; } catch (e) {}
+      if (!distinctId) return;
+
+      const appUrl = new URL(cta.href);
+      appUrl.searchParams.set("ph_id", distinctId);
+      cta.href = appUrl.toString();
+    }));
     render();
+    document.documentElement.dataset.pricingReady = "true";
+
+    const moreIndex = order.indexOf("more");
+    fetch("/pricing/impression", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        impression_id: impressionId,
+        visitor_id: visitorId,
+        session_id: sessionId,
+        free_position: positions[moreIndex],
+        limited_price: plans.limited.price,
+        unlimited_price: plans.unlimited.price
+      }),
+      keepalive: true
+    }).catch(() => {});
   </script>
 
 
 <script src="https://ianmoss.com/made/awesomefeedback/awesomefeedback.js" data-project="c4a6833d8b0a" data-side="left"></script>
 
-<script>  
- !function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(a!==void 0?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return a!=="posthog"&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="capture identify alias people.set people.set_once set_config register register_once unregister opt_out_capturing has_opted_out_capturing opt_in_capturing reset isFeatureEnabled onFeatureFlags getFeatureFlag getFeatureFlagPayload reloadFeatureFlags group updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures getActiveMatchingSurveys getSurveys getNextSurveyStep onSessionId setPersonProperties".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||(window.posthog=[]));  
- posthog.init('<YOUR_PROJECT_API_KEY>', {  
- api_host: 'https://us.i.posthog.com',  
- person_profiles: 'identified_only',  
- })  
-</script>  
-
+<script>
+    !function(t,e){var o,n,p,r;e.__SV||(window.posthog && window.posthog.__loaded)||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}p||((p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",p.onerror=function(){p=null},(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r));var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],Object.defineProperty(u,"toString",{configurable:!0,enumerable:!0,writable:!0,value:function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e}}),Object.defineProperty(u.people,"toString",{configurable:!0,enumerable:!0,writable:!0,value:function(){return u.toString(1)+".people (stub)"}}),o="sd od ld ad dd pd init Jd Qd qd zd Xd Gc Gd tv Dd ov lv av uv hv dv capture cu getExtension Zd zr Wd Vd calculateEventProperties gv mv register register_once register_for_session unregister unregister_for_session Nd bv getFeatureFlag getFeatureFlagPayload getFeatureFlagResult getAllFeatureFlags isFeatureEnabled reloadFeatureFlags updateFlags updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures on onFeatureFlags onSurveysLoaded onSessionId getSurveys getActiveMatchingSurveys onActiveMatchingSurveysChanged renderSurvey displaySurvey cancelPendingSurvey canRenderSurvey canRenderSurveyAsync jd Hd wv identify setPersonProperties unsetPersonProperties group resetGroups setPersonPropertiesForFlags resetPersonPropertiesForFlags setGroupPropertiesForFlags resetGroupPropertiesForFlags reset Sv shutdown setIdentity clearIdentity get_distinct_id getGroups get_session_id get_session_replay_url alias set_config startSessionRecording stopSessionRecording sessionRecordingStarted captureException addExceptionStep captureLog startExceptionAutocapture stopExceptionAutocapture loadToolbar get_property getSessionProperty fv nv createPersonProfile setInternalOrTestUser pv bd md opt_in_capturing opt_out_capturing yd has_opted_in_capturing has_opted_out_capturing get_explicit_consent_status is_capturing clear_opt_in_out_capturing ev debug Jc Ls getPageViewId captureTraceFeedback captureTraceMetric Od".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
+    posthog.init('phc_oCqApMjCms4uUVthErSEyAUiddvh9zkuzUrEba8JYT2C', {
+        api_host: 'https://eu.i.posthog.com',
+        defaults: '2026-08-30',
+        person_profiles: 'identified_only', // or 'always' to create profiles for anonymous users as well
+    })
+</script>
 </body>
 </html>
