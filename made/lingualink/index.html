@@ -4,6 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f7f5ef">
+  <meta name="lingualink-app-url" content="https://lingualink.fly.dev">
   <title>LinguaLink — Talk more. Understand more.</title>
   <style>
     :root {
@@ -263,7 +264,7 @@
         cta.dataset.position = positions[index];
         let distinctId = "";
         try { distinctId = typeof posthog !== "undefined" && posthog.get_distinct_id ? posthog.get_distinct_id() : ""; } catch (e) {}
-        const appUrl = new URL("/", window.location.origin);
+        const appUrl = new URL("/", document.querySelector('meta[name="lingualink-app-url"]').content);
         appUrl.searchParams.set("plan", key);
         appUrl.searchParams.set("price", String(price));
         appUrl.searchParams.set("position", positions[index]);
@@ -299,11 +300,13 @@
       appUrl.searchParams.set("ph_id", distinctId);
       cta.href = appUrl.toString();
     }));
+    const lingualinkAppUrl = document.querySelector('meta[name="lingualink-app-url"]').content;
+
     render();
     document.documentElement.dataset.pricingReady = "true";
 
     const moreIndex = order.indexOf("more");
-    fetch("/pricing/impression", {
+    fetch(new URL("/pricing/impression", lingualinkAppUrl).toString(), {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
