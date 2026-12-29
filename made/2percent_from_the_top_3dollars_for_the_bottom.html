@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2% from the top, $3 for the bottom</title>
+<style>
+:root{--bg:#f7f4ec;--ink:#151515;--hi:#ffd400;color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--bg:#151515;--ink:#f4f1e8;color-scheme:dark}}
+body{margin:0;background:var(--bg);color:var(--ink);font:1.05rem/1.55 system-ui,Arial,sans-serif}
+main{max-width:680px;margin:auto;padding:28px 18px}
+h1{font-size:clamp(2.2rem,8vw,3.8rem);line-height:1.05;margin:0 0 20px}
+mark{background:var(--hi);color:#151515;padding:0 .15em}
+nav{display:flex;gap:8px;margin:24px 0;border-bottom:3px solid var(--ink);flex-wrap:wrap}
+nav button{font:bold 1rem system-ui;padding:10px 16px;border:0;background:none;color:var(--ink);cursor:pointer}
+nav button[aria-selected=true]{background:var(--ink);color:var(--bg)}
+h2{font-size:1.3rem;margin-top:30px}
+.pledge{border:3px solid var(--ink);padding:4px 18px}
+li{margin-bottom:10px}
+a{color:inherit}
+.bars{list-style:none;padding:0}
+.bars li{display:grid;grid-template-columns:3.4rem minmax(0,10.6rem) 1fr 3.2rem;align-items:center;gap:10px;margin-bottom:8px;font-size:.92rem;font-variant-numeric:tabular-nums}
+.bars strong,.bars em{text-align:right;font-style:normal}
+.bars b{display:block;height:14px;background:var(--hi);min-width:2px}
+.note{font-size:.86rem;opacity:.8}
+.res{list-style:none;padding:0}
+.res li{margin-bottom:20px;padding-left:12px;border-left:3px solid rgba(128,128,128,.35)}
+.res a{font-weight:bold;text-decoration-thickness:1px}
+.res .meta{display:block;font-size:.8rem;opacity:.62;margin-top:1px}
+.res .why{display:block;font-size:.92rem;opacity:.88;margin-top:3px}
+.res .why a{font-weight:normal}
+.bars.est b{background:repeating-linear-gradient(45deg,var(--hi) 0 3px,rgba(0,0,0,0) 3px 6px)}
+h2 .sub{font-size:.8rem;font-weight:normal;opacity:.6;display:block;margin-top:2px}
+</style>
+</head>
+<body>
+<main>
+<h1><mark>2%</mark> from the top,<br><mark>$3</mark> for the bottom.</h1>
+<p>We don’t need to persuade the world. We need to persuade about 5,000 people — roughly everyone worth $900 million or more.</p>
+
+<nav role="tablist">
+  <button role="tab" aria-selected="true" data-t="pledge">The pledge</button>
+  <button role="tab" aria-selected="false" data-t="good">Good people</button>
+  <button role="tab" aria-selected="false" data-t="where">Where it goes</button>
+  <button role="tab" aria-selected="false" data-t="research">Research</button>
+</nav>
+
+<section id="pledge">
+  <div class="pledge"><p><strong>“I will pay 2% of my wealth each year, on top of my current taxes, to help people living on less than $3 a day.”</strong></p></div>
+  <p><strong>Signatures so far: 0.</strong> Want to be first? <!-- add your sign-up form link here --> <em>Sign-up form coming soon.</em></p>
+
+  <h2>The sums</h2>
+  <ul>
+    <li>About $304 billion a year in direct cash could cut extreme poverty to around 1% of people (<a href="https://arxiv.org/pdf/2609.02013">study</a>).</li>
+    <li>The 3,428 people on Forbes’ 2026 billionaire list hold about $20.1 trillion. Two percent is about $401 billion a year (<a href="https://www.forbes.com/billionaires/">Forbes</a>).</li>
+    <li>Reaching the 5,000 richest means going down to roughly $900 million each. On the same curve that is about $21.7 trillion, so about $434 billion a year.</li>
+    <li>Those 5,000 are the ones we can name, not the whole group. The World Inequality Database counts about 56,000 adults in the top 0.001%, with average wealth of around $1 billion each, so the named list is the visible top slice of a much larger crowd (<a href="https://blogs.lse.ac.uk/inequalities/2026/05/12/56000-people-own-three-times-more-wealth-than-half-of-humanity/">LSE Inequalities</a>). Forbes only lists fortunes it can trace, which means the 5,000 are the easy ones. The rest are the point.</li>
+  </ul>
+
+  <h2>Why it’s in your interest</h2>
+  <ul>
+    <li>People with money to spend are customers.</li>
+    <li>A less desperate world is likely to be a steadier one for business, yours included.</li>
+    <li>You could still get richer: billionaire wealth grew over 16% in 2025.</li>
+  </ul>
+</section>
+
+<section id="good" hidden>
+  <p>People who have spoken up. <strong>None has signed this pledge,</strong> and not all are billionaires.</p>
+  <h2>Backed taxing the rich more</h2>
+  <ul>
+    <li><strong>Jensen Huang</strong>: said he was fine with California’s proposed one-off 5% billionaire tax.</li>
+    <li><strong>Abigail Disney, Mark Ruffalo, Brian Eno</strong>: signed the 2026 <a href="https://fortune.com/2026/01/21/nearly-400-millionaires-billionaires-24-countries-demanding-davos-leaders-tax-them-more-super-rich/">“Time to Win” letter</a> asking for higher taxes on the super-rich.</li>
+    <li><strong>Tim Disney</strong>: signed that letter, and another backing the California tax.</li>
+    <li><strong>Warren Buffett</strong> (1930–2026): argued the rich should pay more income tax.</li>
+  </ul>
+  <h2>Pledged to give (not a tax)</h2>
+  <ul>
+    <li><strong>The Giving Pledge</strong>: more than 250 billionaires have promised to give at least half their wealth away. Promising is not the same as paying.</li>
+  </ul>
+</section>
+
+<section id="where" hidden>
+<p>Share of people living on less than $3 a day, for every country with a survey since 2015. That is the World Bank’s international poverty line, reset in June 2025 to $3.00 at 2021 prices. Each country’s latest survey applied to its 2025 population.</p>
+<h2>Africa <em class="sub">45 countries, about 583m</em></h2><ul class="bars">
+<li title="Nigeria: 41.8% below $3 a day in 2022"><strong>99m</strong><span>Nigeria</span><i><b style="width:41.8%"></b></i><em>42%</em></li>
+<li title="DR Congo: 85.3% below $3 a day in 2020"><strong>96m</strong><span>DR Congo</span><i><b style="width:85.3%"></b></i><em>85%</em></li>
+<li title="Ethiopia: 38.6% below $3 a day in 2021"><strong>52m</strong><span>Ethiopia</span><i><b style="width:38.6%"></b></i><em>39%</em></li>
+<li title="Tanzania: 51.3% below $3 a day in 2017"><strong>36m</strong><span>Tanzania</span><i><b style="width:51.3%"></b></i><em>51%</em></li>
+<li title="Mozambique: 81.4% below $3 a day in 2022"><strong>29m</strong><span>Mozambique</span><i><b style="width:81.4%"></b></i><em>81%</em></li>
+<li title="Uganda: 54.4% below $3 a day in 2023"><strong>28m</strong><span>Uganda</span><i><b style="width:54.4%"></b></i><em>54%</em></li>
+<li title="Kenya: 45.5% below $3 a day in 2022"><strong>26m</strong><span>Kenya</span><i><b style="width:45.5%"></b></i><em>46%</em></li>
+<li title="Madagascar: 69.2% below $3 a day in 2021"><strong>23m</strong><span>Madagascar</span><i><b style="width:69.2%"></b></i><em>69%</em></li>
+<li title="Niger: 60.5% below $3 a day in 2021"><strong>17m</strong><span>Niger</span><i><b style="width:60.5%"></b></i><em>60%</em></li>
+<li title="Malawi: 75.4% below $3 a day in 2019"><strong>17m</strong><span>Malawi</span><i><b style="width:75.4%"></b></i><em>75%</em></li>
+<li title="Zambia: 71.7% below $3 a day in 2022"><strong>16m</strong><span>Zambia</span><i><b style="width:71.7%"></b></i><em>72%</em></li>
+<li title="Angola: 39.3% below $3 a day in 2018"><strong>15m</strong><span>Angola</span><i><b style="width:39.3%"></b></i><em>39%</em></li>
+<li title="Ghana: 39.0% below $3 a day in 2016"><strong>14m</strong><span>Ghana</span><i><b style="width:39.0%"></b></i><em>39%</em></li>
+<li title="South Africa: 17.4% below $3 a day in 2022"><strong>11m</strong><span>South Africa</span><i><b style="width:17.4%"></b></i><em>17%</em></li>
+<li title="Burundi: 74.2% below $3 a day in 2020"><strong>11m</strong><span>Burundi</span><i><b style="width:74.2%"></b></i><em>74%</em></li>
+<li title="Burkina Faso: 42.1% below $3 a day in 2021"><strong>10m</strong><span>Burkina Faso</span><i><b style="width:42.1%"></b></i><em>42%</em></li>
+<li title="South Sudan: 76.5% below $3 a day in 2016"><strong>9.3m</strong><span>South Sudan</span><i><b style="width:76.5%"></b></i><em>76%</em></li>
+<li title="Mali: 36.1% below $3 a day in 2021"><strong>9.1m</strong><span>Mali</span><i><b style="width:36.1%"></b></i><em>36%</em></li>
+<li title="Zimbabwe: 49.2% below $3 a day in 2019"><strong>8.3m</strong><span>Zimbabwe</span><i><b style="width:49.2%"></b></i><em>49%</em></li>
+<li title="Chad: 39.5% below $3 a day in 2022"><strong>8.3m</strong><span>Chad</span><i><b style="width:39.5%"></b></i><em>40%</em></li>
+<li title="Cameroon: 26.7% below $3 a day in 2021"><strong>8.0m</strong><span>Cameroon</span><i><b style="width:26.7%"></b></i><em>27%</em></li>
+<li title="Côte d'Ivoire: 20.8% below $3 a day in 2021"><strong>6.8m</strong><span>Côte d'Ivoire</span><i><b style="width:20.8%"></b></i><em>21%</em></li>
+<li title="Rwanda: 38.6% below $3 a day in 2023"><strong>5.6m</strong><span>Rwanda</span><i><b style="width:38.6%"></b></i><em>39%</em></li>
+<li title="Benin: 27.2% below $3 a day in 2021"><strong>4.0m</strong><span>Benin</span><i><b style="width:27.2%"></b></i><em>27%</em></li>
+<li title="Central African Rep.: 71.6% below $3 a day in 2021"><strong>3.9m</strong><span>Central African Rep.</span><i><b style="width:71.6%"></b></i><em>72%</em></li>
+<li title="Sierra Leone: 41.5% below $3 a day in 2018"><strong>3.7m</strong><span>Sierra Leone</span><i><b style="width:41.5%"></b></i><em>42%</em></li>
+<li title="Senegal: 17.9% below $3 a day in 2021"><strong>3.4m</strong><span>Senegal</span><i><b style="width:17.9%"></b></i><em>18%</em></li>
+<li title="Togo: 34.7% below $3 a day in 2021"><strong>3.0m</strong><span>Togo</span><i><b style="width:34.7%"></b></i><em>35%</em></li>
+<li title="Liberia: 33.6% below $3 a day in 2016"><strong>1.9m</strong><span>Liberia</span><i><b style="width:33.6%"></b></i><em>34%</em></li>
+<li title="Guinea: 11.7% below $3 a day in 2018"><strong>1.8m</strong><span>Guinea</span><i><b style="width:11.7%"></b></i><em>12%</em></li>
+<li title="Lesotho: 41.9% below $3 a day in 2017"><strong>989k</strong><span>Lesotho</span><i><b style="width:41.9%"></b></i><em>42%</em></li>
+<li title="Guinea-Bissau: 39.9% below $3 a day in 2021"><strong>897k</strong><span>Guinea-Bissau</span><i><b style="width:39.9%"></b></i><em>40%</em></li>
+<li title="Namibia: 22.9% below $3 a day in 2015"><strong>707k</strong><span>Namibia</span><i><b style="width:22.9%"></b></i><em>23%</em></li>
+<li title="Gambia: 22.0% below $3 a day in 2020"><strong>621k</strong><span>Gambia</span><i><b style="width:22.0%"></b></i><em>22%</em></li>
+<li title="Eswatini: 44.5% below $3 a day in 2016"><strong>559k</strong><span>Eswatini</span><i><b style="width:44.5%"></b></i><em>44%</em></li>
+<li title="Botswana: 21.4% below $3 a day in 2015"><strong>547k</strong><span>Botswana</span><i><b style="width:21.4%"></b></i><em>21%</em></li>
+<li title="Mauritania: 10.2% below $3 a day in 2019"><strong>543k</strong><span>Mauritania</span><i><b style="width:10.2%"></b></i><em>10%</em></li>
+<li title="Djibouti: 25.4% below $3 a day in 2017"><strong>300k</strong><span>Djibouti</span><i><b style="width:25.4%"></b></i><em>25%</em></li>
+<li title="Equatorial Guinea: 8.8% below $3 a day in 2022"><strong>170k</strong><span>Equatorial Guinea</span><i><b style="width:8.8%"></b></i><em>9%</em></li>
+<li title="Gabon: 3.8% below $3 a day in 2017"><strong>99k</strong><span>Gabon</span><i><b style="width:3.8%"></b></i><em>4%</em></li>
+<li title="Cape Verde: 14.6% below $3 a day in 2015"><strong>77k</strong><span>Cape Verde</span><i><b style="width:14.6%"></b></i><em>15%</em></li>
+<li title="Comoros: 5.1% below $3 a day in 2024"><strong>45k</strong><span>Comoros</span><i><b style="width:5.1%"></b></i><em>5%</em></li>
+<li title="São Tomé and Príncipe: 13.0% below $3 a day in 2017"><strong>31k</strong><span>São Tomé and Príncipe</span><i><b style="width:13.0%"></b></i><em>13%</em></li>
+<li title="Mauritius: 0.5% below $3 a day in 2017"><strong>7k</strong><span>Mauritius</span><i><b style="width:0.8%"></b></i><em>0.5%</em></li>
+<li title="Seychelles: 0.7% below $3 a day in 2018"><strong>827</strong><span>Seychelles</span><i><b style="width:0.8%"></b></i><em>0.7%</em></li>
+</ul>
+<h2>Latin America <em class="sub">22 countries, about 21m</em></h2><ul class="bars">
+<li title="Brazil: 3.0% below $3 a day in 2024"><strong>6.4m</strong><span>Brazil</span><i><b style="width:3.0%"></b></i><em>3%</em></li>
+<li title="Colombia: 8.5% below $3 a day in 2024"><strong>4.5m</strong><span>Colombia</span><i><b style="width:8.5%"></b></i><em>8%</em></li>
+<li title="Mexico: 1.6% below $3 a day in 2024"><strong>2.2m</strong><span>Mexico</span><i><b style="width:1.6%"></b></i><em>2%</em></li>
+<li title="Guatemala: 9.7% below $3 a day in 2023"><strong>1.8m</strong><span>Guatemala</span><i><b style="width:9.7%"></b></i><em>10%</em></li>
+<li title="Peru: 5.1% below $3 a day in 2024"><strong>1.8m</strong><span>Peru</span><i><b style="width:5.1%"></b></i><em>5%</em></li>
+<li title="Honduras: 15.7% below $3 a day in 2024"><strong>1.7m</strong><span>Honduras</span><i><b style="width:15.7%"></b></i><em>16%</em></li>
+<li title="Ecuador: 3.4% below $3 a day in 2025"><strong>625k</strong><span>Ecuador</span><i><b style="width:3.4%"></b></i><em>3%</em></li>
+<li title="Argentina: 1.0% below $3 a day in 2024"><strong>442k</strong><span>Argentina</span><i><b style="width:1.0%"></b></i><em>1%</em></li>
+<li title="El Salvador: 4.6% below $3 a day in 2023"><strong>295k</strong><span>El Salvador</span><i><b style="width:4.6%"></b></i><em>5%</em></li>
+<li title="Bolivia: 2.1% below $3 a day in 2024"><strong>258k</strong><span>Bolivia</span><i><b style="width:2.1%"></b></i><em>2%</em></li>
+<li title="Paraguay: 2.1% below $3 a day in 2024"><strong>148k</strong><span>Paraguay</span><i><b style="width:2.1%"></b></i><em>2%</em></li>
+<li title="Panama: 3.1% below $3 a day in 2024"><strong>143k</strong><span>Panama</span><i><b style="width:3.1%"></b></i><em>3%</em></li>
+<li title="Dominican Republic: 0.8% below $3 a day in 2024"><strong>89k</strong><span>Dominican Republic</span><i><b style="width:0.8%"></b></i><em>0.8%</em></li>
+<li title="Chile: 0.4% below $3 a day in 2024"><strong>79k</strong><span>Chile</span><i><b style="width:0.8%"></b></i><em>0.4%</em></li>
+<li title="Jamaica: 1.4% below $3 a day in 2021"><strong>39k</strong><span>Jamaica</span><i><b style="width:1.4%"></b></i><em>1%</em></li>
+<li title="Costa Rica: 0.8% below $3 a day in 2025"><strong>39k</strong><span>Costa Rica</span><i><b style="width:0.8%"></b></i><em>0.8%</em></li>
+<li title="Suriname: 2.2% below $3 a day in 2022"><strong>14k</strong><span>Suriname</span><i><b style="width:2.2%"></b></i><em>2%</em></li>
+<li title="Uruguay: 0.2% below $3 a day in 2024"><strong>6k</strong><span>Uruguay</span><i><b style="width:0.8%"></b></i><em>0.2%</em></li>
+<li title="Barbados: 1.7% below $3 a day in 2016"><strong>5k</strong><span>Barbados</span><i><b style="width:1.7%"></b></i><em>2%</em></li>
+<li title="Belize: 1.0% below $3 a day in 2018"><strong>4k</strong><span>Belize</span><i><b style="width:1.0%"></b></i><em>1%</em></li>
+<li title="Grenada: 0.8% below $3 a day in 2018"><strong>900</strong><span>Grenada</span><i><b style="width:0.8%"></b></i><em>0.8%</em></li>
+<li title="Saint Lucia: 0.1% below $3 a day in 2015"><strong>149</strong><span>Saint Lucia</span><i><b style="width:0.8%"></b></i><em>0.1%</em></li>
+</ul>
+<h2>Asia and Middle East <em class="sub">30 countries, about 153m</em></h2><ul class="bars">
+<li title="Pakistan: 23.0% below $3 a day in 2024"><strong>59m</strong><span>Pakistan</span><i><b style="width:23.0%"></b></i><em>23%</em></li>
+<li title="India: 2.6% below $3 a day in 2023"><strong>38m</strong><span>India</span><i><b style="width:2.6%"></b></i><em>3%</em></li>
+<li title="Philippines: 11.5% below $3 a day in 2023"><strong>13m</strong><span>Philippines</span><i><b style="width:11.5%"></b></i><em>12%</em></li>
+<li title="Indonesia: 3.7% below $3 a day in 2025"><strong>11m</strong><span>Indonesia</span><i><b style="width:3.7%"></b></i><em>4%</em></li>
+<li title="Bangladesh: 5.9% below $3 a day in 2022"><strong>10m</strong><span>Bangladesh</span><i><b style="width:5.9%"></b></i><em>6%</em></li>
+<li title="Myanmar: 10.3% below $3 a day in 2017"><strong>5.6m</strong><span>Myanmar</span><i><b style="width:10.3%"></b></i><em>10%</em></li>
+<li title="Syria: 18.0% below $3 a day in 2022"><strong>4.6m</strong><span>Syria</span><i><b style="width:18.0%"></b></i><em>18%</em></li>
+<li title="Iran: 2.5% below $3 a day in 2023"><strong>2.3m</strong><span>Iran</span><i><b style="width:2.5%"></b></i><em>2%</em></li>
+<li title="Vietnam: 1.6% below $3 a day in 2022"><strong>1.6m</strong><span>Vietnam</span><i><b style="width:1.6%"></b></i><em>2%</em></li>
+<li title="Egypt: 1.4% below $3 a day in 2021"><strong>1.6m</strong><span>Egypt</span><i><b style="width:1.4%"></b></i><em>1%</em></li>
+<li title="Japan: 1.2% below $3 a day in 2020"><strong>1.5m</strong><span>Japan</span><i><b style="width:1.2%"></b></i><em>1%</em></li>
+<li title="Uzbekistan: 2.3% below $3 a day in 2025"><strong>852k</strong><span>Uzbekistan</span><i><b style="width:2.3%"></b></i><em>2%</em></li>
+<li title="Nepal: 2.4% below $3 a day in 2022"><strong>722k</strong><span>Nepal</span><i><b style="width:2.4%"></b></i><em>2%</em></li>
+<li title="Tajikistan: 6.1% below $3 a day in 2024"><strong>662k</strong><span>Tajikistan</span><i><b style="width:6.1%"></b></i><em>6%</em></li>
+<li title="Sri Lanka: 2.7% below $3 a day in 2019"><strong>589k</strong><span>Sri Lanka</span><i><b style="width:2.7%"></b></i><em>3%</em></li>
+<li title="Laos: 7.1% below $3 a day in 2024"><strong>561k</strong><span>Laos</span><i><b style="width:7.1%"></b></i><em>7%</em></li>
+<li title="Lebanon: 5.8% below $3 a day in 2022"><strong>338k</strong><span>Lebanon</span><i><b style="width:5.8%"></b></i><em>6%</em></li>
+<li title="Iraq: 0.5% below $3 a day in 2023"><strong>258k</strong><span>Iraq</span><i><b style="width:0.8%"></b></i><em>0.5%</em></li>
+<li title="Australia: 0.9% below $3 a day in 2020"><strong>248k</strong><span>Australia</span><i><b style="width:0.9%"></b></i><em>0.9%</em></li>
+<li title="Kyrgyzstan: 2.2% below $3 a day in 2024"><strong>161k</strong><span>Kyrgyzstan</span><i><b style="width:2.2%"></b></i><em>2%</em></li>
+<li title="West Bank and Gaza: 2.1% below $3 a day in 2023"><strong>112k</strong><span>West Bank and Gaza</span><i><b style="width:2.1%"></b></i><em>2%</em></li>
+<li title="Tunisia: 0.7% below $3 a day in 2021"><strong>81k</strong><span>Tunisia</span><i><b style="width:0.8%"></b></i><em>0.7%</em></li>
+<li title="South Korea: 0.1% below $3 a day in 2021"><strong>52k</strong><span>South Korea</span><i><b style="width:0.8%"></b></i><em>0.1%</em></li>
+<li title="Israel: 0.4% below $3 a day in 2022"><strong>40k</strong><span>Israel</span><i><b style="width:0.8%"></b></i><em>0.4%</em></li>
+<li title="Mongolia: 0.4% below $3 a day in 2022"><strong>16k</strong><span>Mongolia</span><i><b style="width:0.8%"></b></i><em>0.4%</em></li>
+<li title="Thailand: 0.0% below $3 a day in 2024"><strong>11k</strong><span>Thailand</span><i><b style="width:0.8%"></b></i><em>&lt;0.1%</em></li>
+<li title="Kazakhstan: 0.0% below $3 a day in 2021"><strong>8k</strong><span>Kazakhstan</span><i><b style="width:0.8%"></b></i><em>&lt;0.1%</em></li>
+<li title="Malaysia: 0.0% below $3 a day in 2021"><strong>5k</strong><span>Malaysia</span><i><b style="width:0.8%"></b></i><em>&lt;0.1%</em></li>
+<li title="Malta: 0.4% below $3 a day in 2023"><strong>2k</strong><span>Malta</span><i><b style="width:0.8%"></b></i><em>0.4%</em></li>
+<li title="Bhutan: 0.0% below $3 a day in 2022"><strong>55</strong><span>Bhutan</span><i><b style="width:0.8%"></b></i><em>&lt;0.1%</em></li>
+</ul>
+<h2>Europe, North America and Oceania <em class="sub">46 countries, about 7.5m</em></h2><ul class="bars">
+<li title="United States: 1.1% below $3 a day in 2024"><strong>3.8m</strong><span>United States</span><i><b style="width:1.1%"></b></i><em>1%</em></li>
+<li title="Germany: 0.7% below $3 a day in 2022"><strong>585k</strong><span>Germany</span><i><b style="width:0.8%"></b></i><em>0.7%</em></li>
+<li title="Italy: 0.9% below $3 a day in 2023"><strong>547k</strong><span>Italy</span><i><b style="width:0.9%"></b></i><em>0.9%</em></li>
+<li title="Spain: 0.8% below $3 a day in 2023"><strong>401k</strong><span>Spain</span><i><b style="width:0.8%"></b></i><em>0.8%</em></li>
+<li title="United Kingdom: 0.4% below $3 a day in 2021"><strong>278k</strong><span>United Kingdom</span><i><b style="width:0.8%"></b></i><em>0.4%</em></li>
+<li title="Georgia: 4.2% below $3 a day in 2024"><strong>166k</strong><span>Georgia</span><i><b style="width:4.2%"></b></i><em>4%</em></li>
+<li title="Kosovo: 10.0% below $3 a day in 2022"><strong>158k</strong><span>Kosovo</span><i><b style="width:10.0%"></b></i><em>10%</em></li>
+<li title="Türkiye: 0.2% below $3 a day in 2023"><strong>150k</strong><span>Türkiye</span><i><b style="width:0.8%"></b></i><em>0.2%</em></li>
+<li title="Romania: 0.7% below $3 a day in 2023"><strong>133k</strong><span>Romania</span><i><b style="width:0.8%"></b></i><em>0.7%</em></li>
+<li title="Russia: 0.1% below $3 a day in 2023"><strong>131k</strong><span>Russia</span><i><b style="width:0.8%"></b></i><em>0.1%</em></li>
+<li title="Canada: 0.3% below $3 a day in 2022"><strong>125k</strong><span>Canada</span><i><b style="width:0.8%"></b></i><em>0.3%</em></li>
+<li title="Poland: 0.2% below $3 a day in 2023"><strong>89k</strong><span>Poland</span><i><b style="width:0.8%"></b></i><em>0.2%</em></li>
+<li title="Sweden: 0.8% below $3 a day in 2023"><strong>89k</strong><span>Sweden</span><i><b style="width:0.8%"></b></i><em>0.8%</em></li>
+<li title="Hungary: 0.9% below $3 a day in 2017"><strong>87k</strong><span>Hungary</span><i><b style="width:0.9%"></b></i><em>0.9%</em></li>
+<li title="North Macedonia: 3.9% below $3 a day in 2019"><strong>72k</strong><span>North Macedonia</span><i><b style="width:3.9%"></b></i><em>4%</em></li>
+<li title="Serbia: 1.1% below $3 a day in 2023"><strong>72k</strong><span>Serbia</span><i><b style="width:1.1%"></b></i><em>1%</em></li>
+<li title="Vanuatu: 19.5% below $3 a day in 2019"><strong>65k</strong><span>Vanuatu</span><i><b style="width:19.5%"></b></i><em>20%</em></li>
+<li title="Bulgaria: 1.0% below $3 a day in 2023"><strong>65k</strong><span>Bulgaria</span><i><b style="width:1.0%"></b></i><em>1%</em></li>
+<li title="Greece: 0.6% below $3 a day in 2023"><strong>62k</strong><span>Greece</span><i><b style="width:0.8%"></b></i><em>0.6%</em></li>
+<li title="Austria: 0.5% below $3 a day in 2023"><strong>49k</strong><span>Austria</span><i><b style="width:0.8%"></b></i><em>0.5%</em></li>
+<li title="France: 0.1% below $3 a day in 2023"><strong>48k</strong><span>France</span><i><b style="width:0.8%"></b></i><em>0.1%</em></li>
+<li title="Portugal: 0.4% below $3 a day in 2023"><strong>47k</strong><span>Portugal</span><i><b style="width:0.8%"></b></i><em>0.4%</em></li>
+<li title="Fiji: 4.7% below $3 a day in 2019"><strong>43k</strong><span>Fiji</span><i><b style="width:4.7%"></b></i><em>5%</em></li>
+<li title="Lithuania: 1.1% below $3 a day in 2023"><strong>32k</strong><span>Lithuania</span><i><b style="width:1.1%"></b></i><em>1%</em></li>
+<li title="Slovakia: 0.5% below $3 a day in 2023"><strong>24k</strong><span>Slovakia</span><i><b style="width:0.8%"></b></i><em>0.5%</em></li>
+<li title="Armenia: 0.8% below $3 a day in 2024"><strong>24k</strong><span>Armenia</span><i><b style="width:0.8%"></b></i><em>0.8%</em></li>
+<li title="Denmark: 0.4% below $3 a day in 2023"><strong>22k</strong><span>Denmark</span><i><b style="width:0.8%"></b></i><em>0.4%</em></li>
+<li title="Netherlands: 0.1% below $3 a day in 2021"><strong>18k</strong><span>Netherlands</span><i><b style="width:0.8%"></b></i><em>0.1%</em></li>
+<li title="Montenegro: 2.5% below $3 a day in 2021"><strong>16k</strong><span>Montenegro</span><i><b style="width:2.5%"></b></i><em>2%</em></li>
+<li title="Ukraine: 0.0% below $3 a day in 2020"><strong>13k</strong><span>Ukraine</span><i><b style="width:0.8%"></b></i><em>&lt;0.1%</em></li>
+<li title="Norway: 0.2% below $3 a day in 2023"><strong>11k</strong><span>Norway</span><i><b style="width:0.8%"></b></i><em>0.2%</em></li>
+<li title="Finland: 0.2% below $3 a day in 2023"><strong>11k</strong><span>Finland</span><i><b style="width:0.8%"></b></i><em>0.2%</em></li>
+<li title="Belgium: 0.1% below $3 a day in 2023"><strong>10k</strong><span>Belgium</span><i><b style="width:0.8%"></b></i><em>0.1%</em></li>
+<li title="Croatia: 0.3% below $3 a day in 2023"><strong>10k</strong><span>Croatia</span><i><b style="width:0.8%"></b></i><em>0.3%</em></li>
+<li title="Bosnia and Herzegovina: 0.3% below $3 a day in 2021"><strong>8k</strong><span>Bosnia and Herzegovina</span><i><b style="width:0.8%"></b></i><em>0.3%</em></li>
+<li title="Latvia: 0.4% below $3 a day in 2023"><strong>8k</strong><span>Latvia</span><i><b style="width:0.8%"></b></i><em>0.4%</em></li>
+<li title="Albania: 0.3% below $3 a day in 2020"><strong>8k</strong><span>Albania</span><i><b style="width:0.8%"></b></i><em>0.3%</em></li>
+<li title="Switzerland: 0.1% below $3 a day in 2023"><strong>6k</strong><span>Switzerland</span><i><b style="width:0.8%"></b></i><em>0.1%</em></li>
+<li title="Ireland: 0.1% below $3 a day in 2023"><strong>5k</strong><span>Ireland</span><i><b style="width:0.8%"></b></i><em>0.1%</em></li>
+<li title="Estonia: 0.3% below $3 a day in 2023"><strong>4k</strong><span>Estonia</span><i><b style="width:0.8%"></b></i><em>0.3%</em></li>
+<li title="Kiribati: 0.9% below $3 a day in 2023"><strong>1k</strong><span>Kiribati</span><i><b style="width:0.9%"></b></i><em>0.9%</em></li>
+<li title="Marshall Islands: 2.1% below $3 a day in 2019"><strong>762</strong><span>Marshall Islands</span><i><b style="width:2.1%"></b></i><em>2%</em></li>
+<li title="Luxembourg: 0.1% below $3 a day in 2023"><strong>584</strong><span>Luxembourg</span><i><b style="width:0.8%"></b></i><em>0.1%</em></li>
+<li title="Tonga: 0.4% below $3 a day in 2021"><strong>424</strong><span>Tonga</span><i><b style="width:0.8%"></b></i><em>0.4%</em></li>
+<li title="Iceland: 0.1% below $3 a day in 2019"><strong>313</strong><span>Iceland</span><i><b style="width:0.8%"></b></i><em>0.1%</em></li>
+<li title="Cyprus: 0.0% below $3 a day in 2023"><strong>181</strong><span>Cyprus</span><i><b style="width:0.8%"></b></i><em>&lt;0.1%</em></li>
+</ul>
+<p class="pledge"><strong>Measured: about 764 million people.</strong> <strong>Guessed: roughly 141 million more.</strong> Together that would be about 905 million, which is more than the World Bank’s world total of about 817 million for 2025. Both cannot be right. The measured sum applies each country’s latest survey, sometimes a decade old, to today’s population, which tends to overstate where poverty has fallen. So the honest answer sits somewhere between 764 million and 905 million, and nobody knows exactly where. Nothing on this page depends on which of the two is closer: the ask is the same either way.</p>
+<h2>The nine that have to be guessed <em class="sub">about 141 million people, no survey since 2015</em></h2>
+<p>Afghanistan, Somalia, Eritrea and North Korea have no usable household survey at all. Yemen, Sudan, Haiti, Venezuela and Papua New Guinea have nothing since 2014. Hatched bars below are estimates, not measurements. Each starts from the best published anchor and is adjusted for what has happened since.</p>
+<ul class="bars est">
+<li title="Afghanistan: estimated 75% below $3 a day, likely range 70–80%"><strong>33m</strong><span>Afghanistan</span><i><b style="width:75%"></b></i><em>75%</em></li>
+<li title="Sudan: estimated 60% below $3 a day, likely range 56–71%"><strong>31m</strong><span>Sudan</span><i><b style="width:60%"></b></i><em>60%</em></li>
+<li title="Yemen: estimated 52% below $3 a day, likely range 48–56%"><strong>22m</strong><span>Yemen</span><i><b style="width:52%"></b></i><em>52%</em></li>
+<li title="North Korea: estimated 60% below $3 a day, likely range 50–70%"><strong>16m</strong><span>North Korea</span><i><b style="width:60%"></b></i><em>60%</em></li>
+<li title="Somalia: estimated 74% below $3 a day, likely range 73–75%"><strong>14m</strong><span>Somalia</span><i><b style="width:74%"></b></i><em>74%</em></li>
+<li title="Venezuela: estimated 42% below $3 a day, likely range 35–50%"><strong>12m</strong><span>Venezuela</span><i><b style="width:42%"></b></i><em>42%</em></li>
+<li title="Haiti: estimated 49% below $3 a day, likely range 47–51%"><strong>5.8m</strong><span>Haiti</span><i><b style="width:49%"></b></i><em>49%</em></li>
+<li title="Papua New Guinea: estimated 45% below $3 a day, likely range 40–52%"><strong>4.8m</strong><span>Papua New Guinea</span><i><b style="width:45%"></b></i><em>45%</em></li>
+<li title="Eritrea: estimated 60% below $3 a day, likely range 50–70%"><strong>2.2m</strong><span>Eritrea</span><i><b style="width:60%"></b></i><em>60%</em></li>
+</ul>
+<p class="note" style="margin-bottom:.2em">How each guess was made:</p>
+<ul class="note" style="margin-top:0"><li><strong>Afghanistan</strong> 2019/20 survey found 47% below the national line, which sits near $1 a day; no figure at $3.</li><li><strong>Sudan</strong> World Bank model puts 60% below $3 a day in 2024, up from 23% in 2022.</li><li><strong>Yemen</strong> 74% below the national line in 2024, scaled from the 2014 ratio.</li><li><strong>North Korea</strong> night-lights study estimates 60% in 2018; macro regressions nearer 40%.</li><li><strong>Somalia</strong> 73.7% below $2.15 a day in 2022, the same real standard as $3 today.</li><li><strong>Venezuela</strong> ENCOVI 2025 puts 38.5% below its food line, which sits near $3 a day.</li><li><strong>Haiti</strong> World Bank nowcast of 49.0% below $3 a day in 2025.</li><li><strong>Papua New Guinea</strong> last survey in 2009 found 52%; nothing since.</li><li><strong>Eritrea</strong> no usable survey in decades; placed between poorer and richer neighbours.</li></ul>
+<p class="note">Hover a country for the range we think is plausible. These are the softest numbers on the page: North Korea and Eritrea in particular could be wrong by a wide margin.</p>
+<p class="note">Sources: <a href="https://pip.worldbank.org">World Bank Poverty and Inequality Platform</a> (poverty rates and survey years, $3.00 a day at 2021 PPP, accessed December 2026), <a href="https://api.worldbank.org/v2/country/all/indicator/SP.POP.TOTL">World Bank population data</a>, <a href="https://www.worldbank.org/en/news/factsheet/2025/06/05/june-2025-update-to-global-poverty-lines">June 2025 update to global poverty lines</a>, <a href="https://ourworldindata.org/new-international-poverty-line-3-dollars-per-day">Our World in Data</a> on the 817 million world estimate. Headcounts are rough: a survey share applied to today’s population, which probably overstates countries whose survey is old. Hover a country for its survey year. The nine estimates draw on the <a href="https://documents.worldbank.org/en/publication/documents-reports/documentdetail/099091824030521946">World Bank Somalia Poverty and Equity Assessment</a>, the <a href="https://documents1.worldbank.org/curated/en/099440204222519914/txt/IDU-4fd59623-ba73-4544-962f-828027cdae4f.txt">World Bank Sudan poverty brief</a>, the <a href="https://documents1.worldbank.org/curated/en/099090826162019905/pdf/P502118-1d02f9d9-19f2-442e-a151-be8af55422b3.pdf">World Bank Haiti report</a>, the <a href="https://openknowledge.worldbank.org/server/api/core/bitstreams/83e02551-fe85-44b8-b165-fa19be455ebf/content">Yemen Economic Monitor</a>, a <a href="https://www.nature.com/articles/s41599-020-0417-4">night-lights study of North Korea</a> and <a href="https://politikaucab.net/2026/05/08/encovi-2025-685-de-los-hogares-del-pais-se-encuentran-en-pobreza-monetaria-y-317-en-pobreza-extrema/">ENCOVI 2025</a> for Venezuela.</p>
+</section>
+
+<section id="research" hidden>
+  <p>Reporting, research and argument on the two halves of this ask: whether a 2% levy on great fortunes is workable, and whether voluntary giving has already done the job. Twenty-nine pieces from a range of places, dated so you can see how current each one is.</p>
+  <h2>The 2% case</h2>
+  <ul class="res">
+    <li><a href="https://wir2026.wid.world/insight/multi-millionaires-taxation/">Global Taxation of Multi-Millionaires</a><span class="meta">World Inequality Report 2026, chapter 7 &middot; 14 November 2025</span><span class="why">Proposes a 2% minimum tax on the world’s roughly 3,000 billionaires, which it says would raise $200–250 billion a year. That is the same rate this page asks for, arrived at independently.</span></li>
+    <li><a href="https://taxpolicycenter.org/sites/default/files/2025-02/Taxing-Wealth-in-the-United-States-Issues-and-Challenges.pdf">Taxing Wealth in the United States: Issues and Challenges</a><span class="meta">Tax Policy Center &middot; February 2025</span><span class="why">The careful sceptical case: a wealth tax can raise substantial money from very few people, but it is hard to administer and wealthy taxpayers have historically found ways around it.</span></li>
+    <li><a href="https://taxobservatory.world//www-site/uploads/2025/12/Wealth-taxes-and-high-net-worth-individuals-in-Europe.pdf">Wealth taxes and high-net-worth individuals in Europe</a><span class="meta">EU Tax Observatory &middot; December 2025</span><span class="why">Why Europe’s older net wealth taxes raised little and were mostly repealed, and what a modern version would have to do differently.</span></li>
+    <li><a href="https://taxfoundation.org/blog/bernie-sanders-wealth-tax-billionaires/">How Much Revenue Would Senator Sanders’ Wealth Tax Proposal Really Raise?</a><span class="meta">Tax Foundation &middot; 5 March 2026</span><span class="why">Takes a 5% annual wealth tax, double this page’s rate, and argues avoidance and complexity would pull the $4.4 trillion ten-year projection down sharply.</span></li>
+    <li><a href="https://www.npr.org/sections/planet-money/2026/11/02/g-s1-151009/two-economists-studied-californias-billionaire-tax-they-reached-wildly-different-conclusions">Two economists studied California’s billionaire tax. They reached wildly different conclusions</a><span class="meta">NPR Planet Money &middot; 2 November 2026</span><span class="why">Two credible economists modelled the same tax and landed far apart, a good tour of how wide the honest error bars are on any revenue estimate here.</span></li>
+    <li><a href="https://www.cbsnews.com/news/california-billionaire-tax-stanford-study/">California billionaire tax could leave state with less revenue, Stanford study cautions</a><span class="meta">CBS News &middot; 19 October 2026</span><span class="why">A Stanford analysis warns that a billionaire tax could cost a state more in lost revenue than it collects.</span></li>
+    <li><a href="https://www.globalpolicyjournal.com/blog/26/06/2017/myths-globalization-noam-chomsky-and-ha-joon-chang-conversation">Myths of Globalization: Noam Chomsky and Ha-Joon Chang in Conversation</a><span class="meta">Global Policy journal &middot; 26 June 2017</span><span class="why">Chomsky on inequality with a Cambridge economist in the room, which is the version of his argument an economist can actually work with: short, on the record, and about how globalisation distributes its gains rather than about who is to blame.</span></li>
+    <li><a href="https://wrap.warwick.ac.uk/id/eprint/188261/1/Capitalism-is-Capitalism-not-technofeudalism%20pdf.pdf">Capitalism is capitalism, not technofeudalism</a><span class="meta">Nicholas Gane, Journal of Classical Sociology &middot; 2024</span><span class="why">A peer-reviewed assessment of Yanis Varoufakis rather than by him: it takes his claim that rent-extracting platforms have replaced capitalism seriously, then rejects it. Useful for separating his diagnosis from his tax advocacy.</span></li>
+    <li><a href="https://garyseconomics.org/why-the-economist-hates-wealth-taxes/">Why The Economist hates wealth taxes</a><span class="meta">Garys Economics, Gary Stevenson &middot; 14 June 2026</span><span class="why">The campaigner, a former Citibank rates trader, takes apart the two substantive objections he says the magazine makes, that a wealth tax is confiscatory and that it punishes the productive. He campaigns for a 2% annual tax on wealth above £10m, the same rate this page asks for. His site also sets out the <a href="https://garyseconomics.org/1-what-is-wealth/">full written argument</a>, beginning with what wealth is and how it differs from income.</span></li>
+  </ul>
+  <h2>European blogs and columns</h2>
+  <ul class="res">
+    <li><a href="https://thomaspiketty.wordpress.com/2026/06/23/a-referendum-for-social-justice/">A referendum for another development model</a><span class="meta">Thomas Piketty&rsquo;s blog &middot; 23 June 2026</span><span class="why">The most serious version of the argument, from the man who mapped modern wealth. He proposes a one-off 50% levy on gains above &euro;100 million since 2017, then a permanent 5% a year above &euro;100 million and 10% above &euro;1 billion. Far harsher than 2%, which makes this page look moderate.</span></li>
+    <li><a href="https://blogs.lse.ac.uk/inequalities/2026/05/12/56000-people-own-three-times-more-wealth-than-half-of-humanity/">56,000 people own three times more wealth than half of humanity</a><span class="meta">LSE Inequalities, Ricardo G&oacute;mez-Carrera &middot; 12 May 2026</span><span class="why">Written by one of the authors of the World Inequality Report 2026. The 56,000 are the top 0.001% of adults, estimated from the World Inequality Database, not a list of named individuals.</span></li>
+    <li><a href="https://cepr.org/voxeu/columns/new-history-wealth-inequality-west">A new history of wealth inequality in the West</a><span class="meta">CEPR VoxEU, Daniel Waldenstr&ouml;m &middot; 19 November 2024</span><span class="why">The sceptical economist&rsquo;s case, from Paris-based CEPR: European wealth concentration has been flat or falling since 1980, and capital income is a better tax base than wealth. Worth reading precisely because it disagrees.</span></li>
+    <li><a href="https://www.socialeurope.eu/europe-grows-more-equal-yet-less-content">Europe Grows More Equal Yet Less Content</a><span class="meta">Social Europe, Michael Dauderst&auml;dt &middot; 27 November 2026</span><span class="why">A complication for the story: EU-wide income inequality has been falling since about 2015 even as discontent rises. Inequality is not rising at the same speed everywhere.</span></li>
+  </ul>
+
+  <h2>Does philanthropy deliver?</h2>
+  <ul class="res">
+    <li><a href="https://www.ips-dc.org/report-giving-pledge-at-15/">The Giving Pledge at 15</a><span class="meta">Institute for Policy Studies &middot; 30 July 2025</span><span class="why">Fifteen years in, it calls the pledge unfulfilled and unfulfillable, noting how much of the money has gone to private foundations and donor-advised funds rather than to the public.</span></li>
+    <li><a href="https://www.vox.com/podcasts/493292/giving-pledge-musk-gates-philanthropy-wealth-billionaires">How the rich got stingy</a><span class="meta">Vox &middot; 29 June 2026</span><span class="why">Argues the ultra-wealthy have retreated from the large public philanthropy of an earlier era, libraries and parks, into vehicles they control.</span></li>
+    <li><a href="https://www.cnn.com/2026/12/02/business/warren-buffett-billionaires-giving-pledge">Warren Buffett pledged to give away most of his fortune. Other billionaires aren’t eager to follow</a><span class="meta">CNN Business &middot; 2 December 2026</span><span class="why">Buffett made giving away wealth respectable among billionaires. This reports that few of his peers are following.</span></li>
+    <li><a href="https://jacobin.com/2025/09/giving-pledge-billionaires-private-funds">What the Giving Pledge Really Gave Us</a><span class="meta">Jacobin &middot; 29 September 2025</span><span class="why">The harshest version of the argument: pledge dollars bought tax breaks and reputations while public coffers starved.</span></li>
+    <li><a href="https://ppr.lse.ac.uk/articles/10.31389/lseppr.68">Why Philanthropy is No Substitute for Taxation</a><span class="meta">LSE Public Policy Review &middot; 24 November 2022</span><span class="why">Peer-reviewed study of the UK’s thirty biggest philanthropists, concluding elite giving cannot correct inequality because it is dwarfed by the business interests behind it.</span></li>
+    <li><a href="https://fortune.com/2025/12/04/melinda-french-gates-rips-billionaire-class-giving-pledge/">‘Have they given enough? No’: Melinda French Gates rips into billionaire class</a><span class="meta">Fortune &middot; 4 December 2025</span><span class="why">One of the pledge’s most prominent signatories saying publicly that it has fallen short, which is harder to dismiss than criticism from outside.</span></li>
+    <li><a href="https://fortune.com/2025/12/03/scott-bessent-giving-pledge-trump-accounts-billionaires-pitchforks/">Bessent calls Giving Pledge ‘very amorphous,’ born of ‘a panic among the billionaire class’</a><span class="meta">Fortune &middot; 3 December 2025</span><span class="why">The scepticism from inside the tent: a US Treasury Secretary describing voluntary giving as a panic response rather than a solution.</span></li>
+    <li><a href="https://www.pivotal.com/founder">Melinda French Gates, founder</a><span class="meta">Pivotal &middot; no date on page, accessed 24 December 2026</span><span class="why">Her own giving organisation, an example of the private-foundation route that the IPS and LSE research above criticises.</span></li>
+  </ul>
+  <h2>The size of the pile</h2>
+  <ul class="res">
+    <li><a href="https://fortune.com/2026/11/23/anthropic-centimillionaires-more-than-major-cities-or-third-of-us-households-wealth-distribution-warnings-billionaire-ceo-dario-amodei/">Anthropic’s IPO minted more centimillionaires than live in major cities</a><span class="meta">Fortune &middot; 23 November 2026</span><span class="why">One company’s listing created more $100 million-plus fortunes than exist in London, Paris or Los Angeles. Wealth at this scale can appear in an afternoon.</span></li>
+    <li><a href="https://www.oxfam.org/en/press-releases/billionaire-wealth-jumps-three-times-faster-2025-highest-peak-ever-sparking">Billionaire wealth jumps three times faster in 2025 to highest peak ever</a><span class="meta">Oxfam International &middot; 19 January 2026</span><span class="why">Billionaire wealth rose 16% in 2025 to $18.3 trillion, three times its five-year average pace, and is up 81% since 2020.</span></li>
+    <li><a href="https://www.reuters.com/business/davos/billionaires-wealth-hits-new-peak-their-clout-grows-oxfam-says-2026-01-19/">Billionaires’ wealth hits new peak as their clout grows, Oxfam says</a><span class="meta">Reuters &middot; 19 January 2026</span><span class="why">The wire service’s account of the same figures, and of the political access that comes with them.</span></li>
+  </ul>
+  <h2>Cash transfers work</h2>
+  <ul class="res">
+    <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7575201/">The short-term impact of unconditional cash transfers to the poor: experimental evidence from Kenya</a><span class="meta">Quarterly Journal of Economics (Haushofer and Shapiro) &middot; July 2016</span><span class="why">A randomised trial of GiveDirectly transfers: large unconditional payments raised consumption and assets, and did not increase spending on alcohol or tobacco.</span></li>
+    <li><a href="https://www.givedirectly.org/2023-ubi-results/">Early findings from the world’s largest UBI study</a><span class="meta">GiveDirectly &middot; 6 December 2023</span><span class="why">Two-year results: recipients of a monthly basic income invested, started businesses, earned more and did not work less. The usual objection to cash does not survive contact with the evidence.</span></li>
+  </ul>
+  <h2>The numbers underneath</h2>
+  <ul class="res">
+    <li><a href="https://www.worldbank.org/en/news/factsheet/2025/06/05/june-2025-update-to-global-poverty-lines">June 2025 Update to Global Poverty Lines</a><span class="meta">World Bank &middot; 5 June 2025</span><span class="why">The $3 a day line and the 2021 price adjustment behind every figure on the Where it goes tab.</span></li>
+    <li><a href="https://ourworldindata.org/new-international-poverty-line-3-dollars-per-day">$3 a day: A new poverty line has shifted the World Bank’s data on extreme poverty</a><span class="meta">Our World in Data &middot; 11 August 2025</span><span class="why">Why the new line added 125 million people to the count without anyone actually getting poorer.</span></li>
+    <li><a href="https://www.nature.com/articles/s41599-020-0417-4">What do we know about poverty in North Korea?</a><span class="meta">Humanities and Social Sciences Communications (Nature) &middot; 17 March 2020</span><span class="why">The night-lights study behind the North Korea guess on the previous tab: about 60% below the extreme poverty line in 2018.</span></li>
+  </ul>
+  <p class="note">Dates are as published. Where a source carries no publication date, it is marked as accessed instead. Listing here is not endorsement: the Tax Foundation, CBS and NPR entries argue against the case this page makes, and are included because the argument is stronger when its objections are visible.</p>
+</section>
+</main>
+<script>
+var tabs=document.querySelectorAll('[data-t]');
+tabs.forEach(function(b){b.addEventListener('click',function(){
+  tabs.forEach(function(x){var on=x===b;x.setAttribute('aria-selected',on);document.getElementById(x.dataset.t).hidden=!on});
+})});
+</script>
+</body>
+</html>
